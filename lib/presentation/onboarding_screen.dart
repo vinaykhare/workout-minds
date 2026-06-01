@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:workout_minds/core/l10n/app_localizations.dart';
 import 'package:workout_minds/presentation/dashboard_screen.dart';
 import 'package:workout_minds/repositories/preferences_provider.dart';
@@ -27,6 +28,41 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   double _height = 170.0;
   double _weight = 70.0;
   String _apiKey = '';
+  late final TextEditingController _apiKeyController;
+
+  // String _selectedModel = 'gemini-2.5-flash-lite';
+  String _selectedModel = "";
+  List<String> _availableModels =
+      []; //['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+  bool _isLoadingModels = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _apiKeyController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _apiKeyController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadModels(String key) async {
+    if (key.trim().isEmpty) return;
+    setState(() => _isLoadingModels = true);
+    final models = await fetchAvailableGeminiModels(key.trim());
+    if (mounted) {
+      setState(() {
+        _availableModels = models;
+        if (models.isNotEmpty) {
+          _selectedModel = models.first;
+        }
+        _isLoadingModels = false;
+      });
+    }
+  }
 
   void _nextPage() {
     FocusScope.of(context).unfocus();
@@ -71,8 +107,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       weightKg: _weight,
       aiCredits: 2,
       isPro: false,
-      customApiKey: _apiKey,
-      customModelName: '',
+      customApiKey: _apiKeyController.text.trim(),
+      customModelName: _selectedModel,
       isAutoSyncEnabled: currentProfile.isAutoSyncEnabled,
     );
     await ref.read(userProfileProvider.notifier).saveProfile(newProfile);
@@ -103,7 +139,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
       try {
         final aiPrompt =
-            "Create a perfectly balanced 4-week baseline workout plan based on my profile.";
+            "Create a perfectly balanced 2-week baseline workout plan based on my profile.";
         await ref
             .read(aiPlanRepositoryProvider)
             .generateAndSavePlan(aiPrompt, newProfile);
@@ -183,8 +219,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       weightKg: _weight,
       aiCredits: currentProfile.aiCredits, // Preserve their 3 free credits!
       isPro: currentProfile.isPro,
-      customApiKey: currentProfile.customApiKey,
-      customModelName: currentProfile.customModelName,
+      customApiKey: _apiKeyController.text.trim(),
+      customModelName: _selectedModel,
       isAutoSyncEnabled: currentProfile.isAutoSyncEnabled,
     );
 
@@ -261,15 +297,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final notifier = ref.read(userProfileProvider.notifier);
 
     return _PageTemplate(
-      title: 'Preferences', // You can localize this later if you want!
+      title: l10n.preferences,
       subtitle: l10n.chooseLanguageSub,
       content: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _SelectionCard(
-            title: 'English',
-            subtitle: 'Standard English',
+            title: l10n.langEnglish,
+            subtitle: l10n.englishSubtitle,
             icon: Icons.language,
             isSelected: profile.appLocale == 'en',
             // FIX: Removed _nextPage() here!
@@ -277,8 +313,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
           const SizedBox(height: 16),
           _SelectionCard(
-            title: 'Hinglish',
-            subtitle: 'Conversational Indian English',
+            title: l10n.langHinglish,
+            subtitle: l10n.hinglishSubtitle,
             icon: Icons.chat_bubble_outline,
             isSelected: profile.appLocale == 'hi',
             // FIX: Removed _nextPage() here!
@@ -320,7 +356,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           FilledButton(
             onPressed: _nextPage,
             style: FilledButton.styleFrom(padding: const EdgeInsets.all(20)),
-            child: const Text('Next', style: TextStyle(fontSize: 18)),
+            child: Text(l10n.next, style: const TextStyle(fontSize: 18)),
           ),
         ],
       ),
@@ -415,7 +451,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget _buildStylePage(AppLocalizations l10n) {
     return _PageTemplate(
       title: l10n.styleTitle,
-      subtitle: 'What equipment do you have access to?',
+      subtitle: l10n.styleSubtitle,
       content: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -517,7 +553,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           FilledButton(
             onPressed: _nextPage,
             style: FilledButton.styleFrom(padding: const EdgeInsets.all(20)),
-            child: const Text('Next', style: TextStyle(fontSize: 18)),
+            child: Text(l10n.next, style: const TextStyle(fontSize: 18)),
           ),
         ],
       ),
@@ -579,7 +615,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           FilledButton(
             onPressed: _nextPage,
             style: FilledButton.styleFrom(padding: const EdgeInsets.all(20)),
-            child: const Text('Next', style: TextStyle(fontSize: 18)),
+            child: Text(l10n.next, style: const TextStyle(fontSize: 18)),
           ),
           // const SizedBox(height: 16),
           // TextButton(
@@ -596,52 +632,177 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   // --- PAGE 7: AI CONFIGURATION (BYOK) ---
   Widget _buildAiConfigPage(AppLocalizations l10n) {
+    final bool showModelDropdown =
+        !_isLoadingModels && _availableModels.isNotEmpty;
+
     return _PageTemplate(
       title: l10n.aiConfigTitle,
-      subtitle:
-          'To generate your free AI workout plans, please provide your own Gemini API Key.',
+      subtitle: l10n.aiConfigSubTitle,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.deepPurpleAccent.withAlpha(20),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.deepPurpleAccent.withAlpha(50)),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'How to get your free key:',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+          Row(
+            children: [
+              const Icon(Icons.auto_awesome, color: Colors.deepPurpleAccent),
+              const SizedBox(width: 10),
+              Text(
+                l10n.aiConfigGetKey,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
                 ),
-                SizedBox(height: 8),
-                Text(
-                  '1. Go to Google AI Studio (aistudio.google.com)\n2. Tap "Get API key"\n3. Copy and paste it below.',
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(height: 24),
+
+          const SizedBox(height: 18),
+
+          // STEP 1
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text("1.", style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(width: 8),
+
+              Expanded(
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(l10n.openPrefix),
+                    InkWell(
+                      onTap: () async {
+                        final url = Uri.parse(
+                          'https://aistudio.google.com/api-keys',
+                        );
+
+                        try {
+                          await launchUrl(
+                            url,
+                            mode: LaunchMode.inAppBrowserView,
+                          );
+                        } catch (e) {
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Could not open web browser.'),
+                              ),
+                            );
+                          }
+                        }
+                      },
+                      child: const Text(
+                        'Google AI Studio',
+                        style: TextStyle(
+                          color: Colors.blue,
+                          decoration: TextDecoration.underline,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Text(l10n.andSignIn),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          // STEP 2
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text("2.", style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.aiConfigGetKeyStepsDetail,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          // STEP 3
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text("3.", style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(l10n.aiConfigGetKeyStep3),
+              ),
+            ],
+          ),
+          const SizedBox(height: 28),
           TextField(
-            onChanged: (val) => _apiKey = val,
+            controller: _apiKeyController,
+            onChanged: (val) async {
+              setState(() {
+                _apiKey = val;
+              });
+
+              // Optional:
+              // Auto-load models once key looks valid enough
+              if (val.trim().length > 20) {
+                await _loadModels(val.trim());
+              }
+            },
             obscureText: true,
             decoration: InputDecoration(
               labelText: l10n.customGeminiKey,
-              border: const OutlineInputBorder(),
+              hintText: l10n.customGeminiKey,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
               prefixIcon: const Icon(Icons.key, color: Colors.deepPurpleAccent),
+              suffixIcon: _isLoadingModels
+                  ? const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : IconButton(
+                      icon: const Icon(
+                        Icons.sync,
+                        color: Colors.deepPurpleAccent,
+                      ),
+                      onPressed: () async {
+                        await _loadModels(_apiKeyController.text.trim());
+
+                        if (mounted) {
+                          setState(() {});
+                        }
+                      },
+                      tooltip: l10n.refreshModels,
+                    ),
             ),
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 16),
+          // <-- NEW: Dropdown for Model Selection
+          if (showModelDropdown)
+            DropdownButtonFormField<String>(
+              isExpanded: true,
+              initialValue: _selectedModel,
+              decoration: InputDecoration(
+                labelText: l10n.preferredAiModel,
+                border: const OutlineInputBorder(),
+              ),
+              items: _availableModels.map((model) {
+                return DropdownMenuItem(value: model, child: Text(model));
+              }).toList(),
+              onChanged: (val) {
+                if (val != null) setState(() => _selectedModel = val);
+              },
+            ),
+          if (showModelDropdown) const SizedBox(height: 32),
           FilledButton.icon(
             onPressed: () {
               if (_apiKey.trim().isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
+                  SnackBar(
                     content: Text(
-                      'Please enter an API Key, or skip this step.',
+                      l10n.pleaseEnterApiKey,
                     ),
                   ),
                 );

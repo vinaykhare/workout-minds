@@ -109,6 +109,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   }
 
   void _showStatusModal(Map<String, dynamic> extras) {
+    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet(
       context: context,
       builder: (context) {
@@ -123,9 +124,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Workout Status',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              Text(
+                l10n.activeWorkoutStatus,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 24),
               LinearProgressIndicator(
@@ -135,11 +136,11 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Exercise $currEx of $totalEx',
+                l10n.activeWorkoutExerciseProgress(currEx, totalEx),
                 style: const TextStyle(fontSize: 18),
               ),
               Text(
-                'Working on Set $currSet of $totalSets',
+                l10n.activeWorkoutWorkingOnSet(currSet, totalSets),
                 style: const TextStyle(fontSize: 16, color: Colors.grey),
               ),
               const SizedBox(height: 24),
@@ -147,7 +148,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Close'),
+                  child: Text(l10n.close),
                 ),
               ),
             ],
@@ -162,6 +163,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     bool isTooEasy,
     Map<String, dynamic> extras,
   ) async {
+    final l10n = AppLocalizations.of(context)!;
     final targetReps = extras['reps'] != null
         ? int.tryParse(extras['reps'].toString())
         : null;
@@ -240,7 +242,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    isTooEasy ? 'Too Easy!' : 'Too Hard!',
+                    isTooEasy ? l10n.feedbackTooEasyTitle : l10n.feedbackTooHardTitle,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -249,13 +251,13 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Tell the AI your actual capacity for $exName so it can adapt your next plan.',
+                    l10n.feedbackCapacityInstructions(exName),
                     style: const TextStyle(color: Colors.grey),
                   ),
                   const SizedBox(height: 24),
                   if (targetReps != null) ...[
                     Text(
-                      'My Max Capacity is: $actualReps Reps',
+                      l10n.feedbackMaxCapacityReps(actualReps),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     Slider(
@@ -274,7 +276,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                   ],
                   if (targetDuration != null && targetDuration > 0) ...[
                     Text(
-                      'My Max Capacity is: $actualDuration Seconds',
+                      l10n.feedbackMaxCapacityDuration(actualDuration),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     Slider(
@@ -293,23 +295,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                   ],
                   if (targetWeight != null && targetWeight > 0) ...[
                     Text(
-                      'The weight ($targetWeight) felt:',
+                      l10n.feedbackWeightFelt(targetWeight),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     SegmentedButton<String>(
-                      segments: const [
+                      segments: [
                         ButtonSegment(
                           value: 'Too Light',
-                          label: Text('Too Light'),
+                          label: Text(l10n.feedbackTooLight),
                         ),
                         ButtonSegment(
                           value: 'Just Right',
-                          label: Text('Just Right'),
+                          label: Text(l10n.feedbackJustRight),
                         ),
                         ButtonSegment(
                           value: 'Too Heavy',
-                          label: Text('Too Heavy'),
+                          label: Text(l10n.feedbackTooHeavy),
                         ),
                       ],
                       selected: {weightFeedback},
@@ -340,14 +342,14 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
 
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: const Text('Feedback saved for AI review.'),
+                          content: Text(l10n.feedbackSaved),
                           backgroundColor: isTooEasy
                               ? Colors.green
                               : Colors.orange,
                         ),
                       );
                     },
-                    child: const Text('Save Feedback'),
+                    child: Text(l10n.feedbackSaveBtn),
                   ),
                 ],
               ),
@@ -524,44 +526,47 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                 child: Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(32.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Icon(
-                          Icons.emoji_events,
-                          size: 120,
-                          color: Colors.amber,
-                        ),
-                        const SizedBox(height: 24),
-                        Text(
-                          l10n.workoutComplete,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 40,
-                            fontWeight: FontWeight.bold,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 500),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Icon(
+                            Icons.emoji_events,
+                            size: 120,
+                            color: Colors.amber,
+                          ),
+                          const SizedBox(height: 24),
+                          Text(
+                            l10n.workoutComplete,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 40,
+                              fontWeight: FontWeight.bold,
+                              color: textColor,
+                            ),
+                          ),
+                          const SizedBox(height: 64),
+                          if (!isPlanWorkout) ...[
+                            _flexButton(
+                              icon: Icons.refresh,
+                              label: l10n.restartWorkout,
+                              onPressed: () => handler.restartWorkout(),
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                          _flexButton(
+                            icon: isPlanWorkout ? Icons.fact_check : Icons.home,
+                            label: isPlanWorkout
+                                ? l10n.goToPlanAndCheckProgress
+                                : l10n.goHomeDashboard,
+                            onPressed: () async => await handler.stop(),
+                            isOutlined: true,
                             color: textColor,
                           ),
-                        ),
-                        const SizedBox(height: 64),
-                        if (!isPlanWorkout) ...[
-                          _flexButton(
-                            icon: Icons.refresh,
-                            label: 'Restart Workout',
-                            onPressed: () => handler.restartWorkout(),
-                          ),
-                          const SizedBox(height: 16),
                         ],
-                        _flexButton(
-                          icon: isPlanWorkout ? Icons.fact_check : Icons.home,
-                          label: isPlanWorkout
-                              ? 'Go to Plan & Check Progress'
-                              : 'Go Home / Dashboard',
-                          onPressed: () async => await handler.stop(),
-                          isOutlined: true,
-                          color: textColor,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -749,10 +754,10 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                   ),
                                 ] else if (isExercise) ...[
                                   if (stateType == 'exercise_rep')
-                                    _targetBadge('Target: $reps Reps', context)
+                                    _targetBadge(l10n.targetRepsLabel(reps ?? ''), context)
                                   else
                                     _targetBadge(
-                                      'Time Left: $timerValue s',
+                                      l10n.timeLeftLabel(timerValue),
                                       context,
                                     ),
                                   const SizedBox(height: 32),
@@ -770,8 +775,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                                     ? Icons.pause
                                                     : Icons.play_arrow,
                                                 label: isPlaying
-                                                    ? 'Pause'
-                                                    : 'Resume',
+                                                    ? l10n.pause
+                                                    : l10n.resume,
                                                 onPressed: () => isPlaying
                                                     ? handler.pause()
                                                     : handler.play(),
@@ -781,7 +786,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                             Expanded(
                                               child: _flexButton(
                                                 icon: Icons.skip_next,
-                                                label: 'Skip Time',
+                                                label: l10n.skipTime,
                                                 onPressed: _isButtonLocked
                                                     ? null
                                                     : () => _handleAdvance(
@@ -808,7 +813,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                       Expanded(
                                         child: _flexButton(
                                           icon: Icons.thumb_down_alt_outlined,
-                                          label: 'Too Hard',
+                                          label: l10n.tooHard,
                                           color: Colors.redAccent,
                                           isOutlined: true,
                                           onPressed: () => _showFeedbackModal(
@@ -822,7 +827,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                       Expanded(
                                         child: _flexButton(
                                           icon: Icons.thumb_up_alt_outlined,
-                                          label: 'Too Easy',
+                                          label: l10n.tooEasy,
                                           color: Colors.green,
                                           isOutlined: true,
                                           onPressed: () => _showFeedbackModal(
@@ -873,8 +878,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                                   ? Icons.pause
                                                   : Icons.play_arrow,
                                               label: isPlaying
-                                                  ? 'Pause'
-                                                  : 'Resume',
+                                                  ? l10n.pause
+                                                  : l10n.resume,
                                               isOutlined: true,
                                               color: textColor,
                                               onPressed: () => isPlaying
@@ -886,7 +891,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                           Expanded(
                                             child: _flexButton(
                                               icon: Icons.fast_forward,
-                                              label: 'Skip Rest',
+                                              label: l10n.skipRest,
                                               onPressed: _isButtonLocked
                                                   ? null
                                                   : () =>
@@ -1048,10 +1053,10 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                   ),
                                 const SizedBox(height: 24),
                                 if (stateType == 'exercise_rep')
-                                  _targetBadge('Target: $reps Reps', context)
+                                  _targetBadge(l10n.targetRepsLabel(reps ?? ''), context)
                                 else
                                   _targetBadge(
-                                    'Time Left: $timerValue s',
+                                    l10n.timeLeftLabel(timerValue),
                                     context,
                                   ),
                                 const SizedBox(height: 32),
@@ -1069,8 +1074,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                                   ? Icons.pause
                                                   : Icons.play_arrow,
                                               label: isPlaying
-                                                  ? 'Pause'
-                                                  : 'Resume',
+                                                  ? l10n.pause
+                                                  : l10n.resume,
                                               onPressed: () => isPlaying
                                                   ? handler.pause()
                                                   : handler.play(),
@@ -1080,7 +1085,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                           Expanded(
                                             child: _flexButton(
                                               icon: Icons.skip_next,
-                                              label: 'Skip Time',
+                                              label: l10n.skipTime,
                                               onPressed: _isButtonLocked
                                                   ? null
                                                   : () =>
@@ -1106,7 +1111,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                     Expanded(
                                       child: _flexButton(
                                         icon: Icons.thumb_down_alt_outlined,
-                                        label: 'Too Hard',
+                                        label: l10n.tooHard,
                                         color: Colors.redAccent,
                                         isOutlined: true,
                                         onPressed: () => _showFeedbackModal(
@@ -1120,7 +1125,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                     Expanded(
                                       child: _flexButton(
                                         icon: Icons.thumb_up_alt_outlined,
-                                        label: 'Too Easy',
+                                        label: l10n.tooEasy,
                                         color: Colors.green,
                                         isOutlined: true,
                                         onPressed: () => _showFeedbackModal(
@@ -1173,8 +1178,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                                 ? Icons.pause
                                                 : Icons.play_arrow,
                                             label: isPlaying
-                                                ? 'Pause'
-                                                : 'Resume',
+                                                ? l10n.pause
+                                                : l10n.resume,
                                             isOutlined: true,
                                             color: textColor,
                                             onPressed: () => isPlaying
@@ -1186,7 +1191,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                         Expanded(
                                           child: _flexButton(
                                             icon: Icons.fast_forward,
-                                            label: 'Skip Rest',
+                                            label: l10n.skipRest,
                                             onPressed: _isButtonLocked
                                                 ? null
                                                 : () => _handleAdvance(handler),

@@ -4,22 +4,13 @@
   "aiGenerate": "AI Generate",
   "aiGeneratorTitle": "What are we hitting today?",
   "aiGeneratorHint": "e.g. Heavy Chest Day",
-  "aiGeneratorHelperText": "Gemini will build a custom plan based on this.",
   "cancel": "Cancel",
   "generate": "Generate",
-  "heavyChestDay": "Heavy Chest Day",
   "workoutStarted": "Workout started. Let's crush it!",
-  "workoutPaused": "Workout paused.",
-  "workoutStopped": "Workout stopped. Great job today!",
   "workoutComplete": "Workout complete. Fantastic job today!",
-  "nextUp": "Next up: {name}. Set {setNum} of {total}. Target is {reps} reps.",
-  "setCompleteRest": "Set complete. Rest for {seconds} seconds.",
-  "exerciseCompleteRest": "Exercise complete. Rest for {seconds} seconds.",
-  "restOver": "Rest is over. Let's start set {setNum}!",
   "finishSet": "FINISH SET",
   "endWorkout": "End Workout Early",
   "restTime": "Rest Time",
-  "getReady": "Get Ready...",
   "genderTitle": "How do you identify?",
   "genderSubtitle": "This helps our AI calculate your baseline metrics.",
   "genderMale": "Male",
@@ -27,7 +18,6 @@
   "welcomeSubtitle": "Your AI-powered fitness journey,\nsynced securely with Google Drive.",
   "restoreGoogle": "Restore Existing Backup",
   "startFresh": "Start Fresh",
-  "chooseLanguageTitle": "Choose Language",
   "chooseLanguageSub": "How would you like the app to talk to you?",
   "goalTitle": "What is your primary goal?",
   "goalSub": "We'll tailor your AI-generated workouts to focus on this.",
@@ -43,7 +33,6 @@
   "metricsSub": "Used to calculate your BMI and daily caloric burn.",
   "heightLabel": "Height (cm)",
   "weightLabel": "Weight (kg)",
-  "finishSetup": "Finish Setup",
   "genderOther": "Other / Prefer not to say",
   "generatingPlan": "Generating your first custom plan...",
   "settingsStrengthBaseline": "Strength Baseline",
@@ -57,7 +46,7 @@
   "styleYoga": "Yoga & Flexibility",
   "aiUsingProfile": "Using profile:",
   "aiEditProfile": "Edit",
-  "warningWorkoutDeletion" : "This will permanently delete this workout and all its historical execution logs. This cannot be undone!",
+  "warningWorkoutDeletion": "This will permanently delete this workout and all its historical execution logs. This cannot be undone!",
   "skip": "Skip",
   "generateAiPlan": "Generate AI Plan",
   "skipAi": "Skip AI & Go to Dashboard",
@@ -194,10 +183,22 @@
   },
   "searchWorkoutsHint": "Search workouts...",
   "countdownDay": "Day {num}",
-  "@countdownDay": { "placeholders": { "num": { "type": "int" } } },
+  "@countdownDay": {
+    "placeholders": {
+      "num": {
+        "type": "int"
+      }
+    }
+  },
   "countdownProjectionTitle": "Plan Projection",
   "countdownProjectionText": "Keep up this pace and you will conquer this plan on:\n{date}",
-  "@countdownProjectionText": { "placeholders": { "date": { "type": "String" } } },
+  "@countdownProjectionText": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "countdownSeconds": "Seconds to start...",
   "countdownSkip": "Skip Timer & Start Now",
   "countdownCancel": "Cancel & Go Back",
@@ -205,16 +206,37 @@
   "importReviewTitle": "Review Import",
   "importDefaultTitle": "Imported Plan",
   "importWeeksGoal": "{weeks} Weeks  •  {goal}",
-  "@importWeeksGoal": { "placeholders": { "weeks": { "type": "int" }, "goal": { "type": "String" } } },
+  "@importWeeksGoal": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
   "importEditBtn": "Edit Plan Details",
   "importInstructions": "Tap any workout below to preview or edit it before saving this plan to your device.",
   "importIncluded": "Included Workouts",
   "importExercisesCount": "{count} Exercises",
-  "@importExercisesCount": { "placeholders": { "count": { "type": "int" } } },
+  "@importExercisesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "importSaving": "Saving...",
   "importSaveBtn": "Save Plan & Workouts",
   "importFailed": "Failed to import: {error}",
-  "@importFailed": { "placeholders": { "error": { "type": "String" } } },
+  "@importFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "importEditDialogTitle": "Edit Plan Details",
   "importEditNameLabel": "Plan Title",
   "importEditDescLabel": "Description",
@@ -224,7 +246,13 @@
   "summaryWorkoutsCompleted": "Workouts Completed",
   "summaryNoLogs": "No workout logs found for this run.",
   "summaryWorkoutSession": "Workout Session (Volume: {vol})",
-  "@summaryWorkoutSession": { "placeholders": { "vol": { "type": "int" } } },
+  "@summaryWorkoutSession": {
+    "placeholders": {
+      "vol": {
+        "type": "int"
+      }
+    }
+  },
   "logDetailSummary": "Workout Summary",
   "logDetailExercises": "Exercises Completed",
   "logDetailNoExercises": "No exercises found for this log.",
@@ -242,12 +270,11 @@
   "bodyMetrics": "Body Metrics",
   "fitnessJourney": "Fitness Journey",
   "aiConfigTitle": "AI Configuration (BYOK)",
-  "syncing": "Syncing...",
-  "errorLoading": "Error loading",
+  "aiConfigSubTitle": "To generate your workout plans with AI, enter your own Gemini API key and select a Gemini model.",
+  "aiConfigGetKey": "How to get your Gemini API key:",
   "geminiAPICreds": "Gemini  API Credentials",
   "customGeminiKey": "Your Gemini API Key",
-  "apiKeySaved": "API Key Saved Successfully!",
-  "apiKeyDisclaimer" : "We do not store your key on our servers. It is kept safe locally on your device.",
+  "apiKeyDisclaimer": "We do not store your key on our servers. It is kept safe locally on your device.",
   "preferredAiModel": "Preferred AI Model",
   "cloudBackup": "Cloud Backup",
   "autoSyncTitle": "Auto-Sync Workouts",
@@ -266,8 +293,7 @@
   "failedToDeleteBackup": "Failed to delete backup.",
   "account": "Google Drive Sync",
   "logOut": "Disconnect",
-  "loggedOut" : "Disconnected from Google Drive",
-  "signOutDesc": "Disconnect from Google Drive",
+  "loggedOut": "Disconnected from Google Drive",
   "dangerZone": "Danger Zone",
   "eraseAllData": "Erase All Data & Restart",
   "eraseAllDataSub": "Wipes all workout history and resets app.",
@@ -295,11 +321,194 @@
   "signInDesc": "Connect with Google to enable automatic backups and sync your workouts across devices via your personal Google Drive.",
   "signInFailed": "Connection failed. Please try again.",
   "signedInAs": "Drive Connected",
-  "signInWithGoogle": "Sign in with Google",
   "backupOverwriteTitle": "Overwrite Cloud Backup?",
   "backupOverwriteContent": "This will replace your existing Google Drive backup with the workouts currently on this device. Cloud-only workouts will be lost.",
   "backupNowBtn": "Backup Now",
   "restoreOverwriteTitle": "Overwrite Local Data?",
   "restoreOverwriteContent": "Restoring will wipe the workouts currently on this device and replace them with your Google Drive backup. Any un-synced local workouts will be lost.",
-  "restoreDataBtn": "Restore Data"
+  "restoreDataBtn": "Restore Data",
+  "aiGuardKeyRequired": "Gemini Key Required",
+  "aiGuardKeyRequiredDesc": "Workout Minds is completely free and runs local-first!\n\nTo build and optimize routines, please provide your personal free Google Gemini API key in the settings.",
+  "aiGuardSetUpKey": "Set Up Key",
+  "cannotReadFile": "Workout Minds cannot read this file.",
+  "activeWorkoutStatus": "Workout Status",
+  "activeWorkoutExerciseProgress": "Exercise {currEx} of {totalEx}",
+  "@activeWorkoutExerciseProgress": {
+    "placeholders": {
+      "currEx": {
+        "type": "int"
+      },
+      "totalEx": {
+        "type": "int"
+      }
+    }
+  },
+  "activeWorkoutWorkingOnSet": "Working on Set {currSet} of {totalSets}",
+  "@activeWorkoutWorkingOnSet": {
+    "placeholders": {
+      "currSet": {
+        "type": "int"
+      },
+      "totalSets": {
+        "type": "int"
+      }
+    }
+  },
+  "close": "Close",
+  "feedbackTooEasyTitle": "Too Easy!",
+  "feedbackTooHardTitle": "Too Hard!",
+  "feedbackCapacityInstructions": "Tell the AI your actual capacity for {exName} so it can adapt your next plan.",
+  "@feedbackCapacityInstructions": {
+    "placeholders": {
+      "exName": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackMaxCapacityReps": "My Max Capacity is: {actualReps} Reps",
+  "@feedbackMaxCapacityReps": {
+    "placeholders": {
+      "actualReps": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackMaxCapacityDuration": "My Max Capacity is: {actualDuration} Seconds",
+  "@feedbackMaxCapacityDuration": {
+    "placeholders": {
+      "actualDuration": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackWeightFelt": "The weight ({targetWeight} kg) felt:",
+  "@feedbackWeightFelt": {
+    "placeholders": {
+      "targetWeight": {
+        "type": "num"
+      }
+    }
+  },
+  "feedbackTooLight": "Too Light",
+  "feedbackJustRight": "Just Right",
+  "feedbackTooHeavy": "Too Heavy",
+  "feedbackSaved": "Feedback saved for AI review.",
+  "feedbackSaveBtn": "Save Feedback",
+  "restartWorkout": "Restart Workout",
+  "goToPlanAndCheckProgress": "Go to Plan & Check Progress",
+  "goHomeDashboard": "Go Home / Dashboard",
+  "targetRepsLabel": "Target: {reps} Reps",
+  "@targetRepsLabel": {
+    "placeholders": {
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLeftLabel": "Time Left: {timerValue} s",
+  "@timeLeftLabel": {
+    "placeholders": {
+      "timerValue": {
+        "type": "int"
+      }
+    }
+  },
+  "pause": "Pause",
+  "resume": "Resume",
+  "skipTime": "Skip Time",
+  "tooHard": "Too Hard",
+  "tooEasy": "Too Easy",
+  "skipRest": "Skip Rest",
+  "dashboardRefreshed": "Dashboard Refreshed",
+  "dashboardBuildManuallyTooltip": "Build Manually",
+  "dashboardBuildWorkout": "Build Workout",
+  "dashboardBuildPlan": "Build Plan",
+  "dashboardImportWorkoutTooltip": "Import Workout",
+  "aiBuildingWorkout": "AI is building your workout...",
+  "resumeActiveWorkout": "Resume Active Workout",
+  "searchPlansExercisesHint": "Search plans & exercises...",
+  "myTrainingPlans": "My Training Plans",
+  "weeksGoalLabel": "{weeks} Weeks • {goal}",
+  "@weeksGoalLabel": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "daysCount": "{count} Days",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connectionInterrupted": "Connection Interrupted",
+  "failedToReachAi": "Failed to reach AI servers.\n\n{error}",
+  "@failedToReachAi": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgain": "Try Again",
+  "oneWorkoutBtn": "1 Workout",
+  "fullPlanBtn": "Full Plan",
+  "preferences": "Preferences",
+  "englishSubtitle": "Standard English",
+  "hinglishSubtitle": "Conversational Indian English",
+  "next": "Next",
+  "styleSubtitle": "What equipment do you have access to?",
+  "aiConfigGetKeyStepsDetail": "Tap \"Create API Key\", choose or create a project, and generate a new key.",
+  "pleaseEnterApiKey": "Please enter an API Key, or skip this step.",
+  "aiConfigGetKeyStep3": "Copy the generated API key and paste it below.",
+  "openPrefix": "Open ",
+  "andSignIn": " and sign in.",
+  "refreshModels": "Refresh Models",
+  "apiKeySaved": "API Key Saved Successfully!",
+  "welcomeNoBackupFresh": "No backup found. Let's start fresh!",
+  "connectingToDrive": "Connecting to Google Drive...",
+  "restoringData": "Restoring your profile and workouts...",
+  "skipForNow": "Skip for now",
+  "weeklyConsistencyTitle": "Weekly Consistency",
+  "workoutsCompletedThisWeek": "You completed {count} workouts this week! 💪",
+  "@workoutsCompletedThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readyToCrushGoals": "Ready to crush some goals this week?",
+  "workoutsCount": "{count} workouts",
+  "@workoutsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "volumeLiftedTitle": "Volume Lifted (kg)",
+  "volumeMovedThisWeek": "You moved {volume} kg this week!",
+  "@volumeMovedThisWeek": {
+    "placeholders": {
+      "volume": {
+        "type": "int"
+      }
+    }
+  },
+  "connectCloudBackupTitle": "Connect Cloud Backup",
+  "connectCloudBackupDesc": "Sign in with Google to enable automatic backups and sync your workouts across devices via your personal Google Drive.",
+  "connectGoogleDriveBtn": "Connect Google Drive",
+  "driveConnectionFailed": "Drive connection failed. Please try again.",
+  "restoreFailed": "Restore failed.",
+  "welcomeBackTitle": "Welcome Back! 🎉",
+  "restoreSuccessWeightPrompt": "We successfully restored your workout history. Is your weight still accurate?",
+  "updateWeightNow": "Update Weight Now",
+  "looksGood": "Looks Good!"
 }

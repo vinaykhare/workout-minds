@@ -4,22 +4,13 @@
   "aiGenerate": "AI se banao",
   "aiGeneratorTitle": "Aaj kya hit karna hai?",
   "aiGeneratorHint": "Jaise: Heavy Chest Day",
-  "aiGeneratorHelperText" : "Gemini is hisaab se Ek Custom Plan banayega.",
   "cancel": "Rehne do",
   "generate": "Banao",
-  "heavyChestDay": "Zabardast Chest Day",
   "workoutStarted": "Workout shuru ho gaya hai. Chalo shuru karte hain!",
-  "workoutPaused": "Workout ruk gaya hai.",
-  "workoutStopped": "Workout khatam. Aaj badhiya kaam kiya!",
   "workoutComplete": "Workout poora hua. Shabaash!",
-  "nextUp": "Ab agli exercise: {name}. Set {setNum} of {total}. Target hai {reps} reps.",
-  "setCompleteRest": "Set poora hua. Ab {seconds} seconds rest karo.",
-  "exerciseCompleteRest": "Exercise poori hui. Ab {seconds} seconds rest karo.",
-  "restOver": "Rest khatam. Chalo set {setNum} shuru karein!",
   "finishSet": "SET POORA HUA",
   "endWorkout": "Workout band karo",
   "restTime": "Aaraam ka samay",
-  "getReady": "Taiyaar ho jao...",
   "genderTitle": "Aapka gender kya hai?",
   "genderSubtitle": "Isse hamari AI aapke metrics calculate karegi.",
   "genderMale": "Purush (Male)",
@@ -27,7 +18,6 @@
   "welcomeSubtitle": "Aapka AI fitness journey,\nGoogle Drive ke saath securely synced.",
   "restoreGoogle": "Maujooda Backup Restore Karein",
   "startFresh": "Nayi Shuruvaat",
-  "chooseLanguageTitle": "Bhasha Chunein",
   "chooseLanguageSub": "Aap app ko kis bhasha mein use karna chahenge?",
   "goalTitle": "Aapka primary goal kya hai?",
   "goalSub": "AI aapke workouts isi goal par focus karegi.",
@@ -43,7 +33,6 @@
   "metricsSub": "Aapka BMI calculate karne ke liye.",
   "heightLabel": "Height (Kadd) - cm",
   "weightLabel": "Weight (Wazan) - kg",
-  "finishSetup": "Setup Poora Karein",
   "genderOther": "Anya / Batana nahi chahte",
   "generatingPlan": "Aapka custom plan ban raha hai...",
   "settingsStrengthBaseline": "Strength Baseline (Taakat)",
@@ -57,7 +46,7 @@
   "styleYoga": "Yoga aur Stretching",
   "aiUsingProfile": "Aapki profile ke mutaabiq:",
   "aiEditProfile": "Badlein",
-  "warningWorkoutDeletion" : "Yah workout aur iske sabhi purane Execution Logs humesha k liye delete ho jayenge. Ise wapas nahi kiya ja sakta!",
+  "warningWorkoutDeletion": "Yah workout aur iske sabhi purane Execution Logs humesha k liye delete ho jayenge. Ise wapas nahi kiya ja sakta!",
   "skip": "Chhodein (Skip)",
   "generateAiPlan": "AI Plan Banao",
   "skipAi": "Skip karein aur Dashboard par jayein",
@@ -194,10 +183,22 @@
   },
   "searchWorkoutsHint": "Workouts dhoondein...",
   "countdownDay": "Din {num}",
-  "@countdownDay": { "placeholders": { "num": { "type": "int" } } },
+  "@countdownDay": {
+    "placeholders": {
+      "num": {
+        "type": "int"
+      }
+    }
+  },
   "countdownProjectionTitle": "Plan ka Anuman",
   "countdownProjectionText": "Agar aap aise hi chalte rahe, toh aapka plan is din poora hoga:\n{date}",
-  "@countdownProjectionText": { "placeholders": { "date": { "type": "String" } } },
+  "@countdownProjectionText": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "countdownSeconds": "Shuru hone mein seconds...",
   "countdownSkip": "Timer Chhodein aur Shuru Karein",
   "countdownCancel": "Cancel Karein aur Wapas Jayein",
@@ -205,16 +206,37 @@
   "importReviewTitle": "Import Review Karein",
   "importDefaultTitle": "Import kiya gaya Plan",
   "importWeeksGoal": "{weeks} Hafte  •  {goal}",
-  "@importWeeksGoal": { "placeholders": { "weeks": { "type": "int" }, "goal": { "type": "String" } } },
+  "@importWeeksGoal": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
   "importEditBtn": "Plan Details Badlein",
   "importInstructions": "Device mein save karne se pehle kisi bhi workout par tap karke dekhein ya badlein.",
   "importIncluded": "Shamil Workouts",
   "importExercisesCount": "{count} Exercises",
-  "@importExercisesCount": { "placeholders": { "count": { "type": "int" } } },
+  "@importExercisesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "importSaving": "Save ho raha hai...",
   "importSaveBtn": "Plan aur Workouts Save Karein",
   "importFailed": "Import fail ho gaya: {error}",
-  "@importFailed": { "placeholders": { "error": { "type": "String" } } },
+  "@importFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "importEditDialogTitle": "Plan Details Badlein",
   "importEditNameLabel": "Plan ka Naam",
   "importEditDescLabel": "Description",
@@ -224,7 +246,13 @@
   "summaryWorkoutsCompleted": "Poore kiye gaye Workouts",
   "summaryNoLogs": "Is run ke liye koi workout log nahi mila.",
   "summaryWorkoutSession": "Workout Session (Volume: {vol})",
-  "@summaryWorkoutSession": { "placeholders": { "vol": { "type": "int" } } },
+  "@summaryWorkoutSession": {
+    "placeholders": {
+      "vol": {
+        "type": "int"
+      }
+    }
+  },
   "logDetailSummary": "Workout ka Summary",
   "logDetailExercises": "Poori ki gayi Exercises",
   "logDetailNoExercises": "Is log mein koi exercise nahi mili.",
@@ -242,12 +270,11 @@
   "bodyMetrics": "Body Metrics",
   "fitnessJourney": "Fitness Journey",
   "aiConfigTitle": "AI ke liye Key Configure karein (BYOK)",
-  "syncing": "Sync ho raha hai...",
-  "errorLoading": "Load hone mein error",
+  "aiConfigSubTitle": "AI Workout plan banane ke liye aapki apni Gemini API Key daalein aur Gemini Model chunein.",
+  "aiConfigGetKey": "Gemini API key kaise paayein:",
   "geminiAPICreds": "Gemini  API Credentials",
   "customGeminiKey": "Aapki Gemini API Key",
-  "apiKeySaved": "API Key save ho gayi hai!",
-  "apiKeyDisclaimer" : "Hum aapki Key apne servers par store nahi karte. Yeh aapke device par surakshit rakhi jaati hai.",
+  "apiKeyDisclaimer": "Hum aapki Key apne servers par store nahi karte. Yeh aapke device par surakshit rakhi jaati hai.",
   "preferredAiModel": "Pusandeeda AI Model",
   "cloudBackup": "Cloud Backup",
   "autoSyncTitle": "Workouts Auto-Sync karein",
@@ -266,8 +293,7 @@
   "failedToDeleteBackup": "Backup delete nahi ho saka.",
   "account": "Google Drive se Jodein",
   "logOut": "Drive se alag Karein",
-  "loggedOut" : "Ab aap Google Drive se alag ho gaye hain.",
-  "signOutDesc": "Google Drive se sign out karein",
+  "loggedOut": "Ab aap Google Drive se alag ho gaye hain.",
   "dangerZone": "Danger Zone",
   "eraseAllData": "Saara Data Hatayein aur Restart karein",
   "eraseAllDataSub": "Workout history aur settings wipe karega.",
@@ -295,11 +321,194 @@
   "signInDesc": "Automatic backups aur apne workouts ko sabhi devices me Sync karne k liye aapke apne Google Drive se connect karein.",
   "signInFailed": "Connect nahi ho paya. Dobara koshish karein.",
   "signedInAs": "Drive se Judey hain",
-  "signInWithGoogle": "Google se Sign in karein",
   "backupOverwriteTitle": "Cloud Backup Overwrite Karein?",
   "backupOverwriteContent": "Isse Google Drive ka purana backup is phone ke current workouts se replace ho jayega. Cloud-only workouts delete ho jayenge.",
   "backupNowBtn": "Abhi Backup Karein",
   "restoreOverwriteTitle": "Local Data Overwrite Karein?",
   "restoreOverwriteContent": "Restore karne se is phone ke sabhi workouts delete ho jayenge aur Google Drive ke backup se replace ho jayenge. Un-synced local workouts hamesha ke liye chale jayenge.",
-  "restoreDataBtn": "Data Restore Karein"
+  "restoreDataBtn": "Data Restore Karein",
+  "aiGuardKeyRequired": "Gemini Key configure karein",
+  "aiGuardKeyRequiredDesc": "Workout Minds bilkul free hai aur local-first chalta hai!\n\nAI plans banane aur optimize karne ke liye, settings mein apni personal free Google Gemini API key enter karein.",
+  "aiGuardSetUpKey": "Key Set Up karein",
+  "cannotReadFile": "Workout Minds is file ko nahi padh sakta.",
+  "activeWorkoutStatus": "Workout ka Status",
+  "activeWorkoutExerciseProgress": "{currEx} of {totalEx} Exercise",
+  "@activeWorkoutExerciseProgress": {
+    "placeholders": {
+      "currEx": {
+        "type": "int"
+      },
+      "totalEx": {
+        "type": "int"
+      }
+    }
+  },
+  "activeWorkoutWorkingOnSet": "Set {currSet} of {totalSets} par kaam chal raha hai",
+  "@activeWorkoutWorkingOnSet": {
+    "placeholders": {
+      "currSet": {
+        "type": "int"
+      },
+      "totalSets": {
+        "type": "int"
+      }
+    }
+  },
+  "close": "Band karein",
+  "feedbackTooEasyTitle": "Bahut Aasan!",
+  "feedbackTooHardTitle": "Bahut Mushkil!",
+  "feedbackCapacityInstructions": "AI ko {exName} ke liye apni sahi capacity batayein taaki agli baar behtar plan ban sake.",
+  "@feedbackCapacityInstructions": {
+    "placeholders": {
+      "exName": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackMaxCapacityReps": "Mera Max Capacity hai: {actualReps} Reps",
+  "@feedbackMaxCapacityReps": {
+    "placeholders": {
+      "actualReps": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackMaxCapacityDuration": "Mera Max Capacity hai: {actualDuration} Seconds",
+  "@feedbackMaxCapacityDuration": {
+    "placeholders": {
+      "actualDuration": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackWeightFelt": "Yeh wazan ({targetWeight} kg) kaisa laga:",
+  "@feedbackWeightFelt": {
+    "placeholders": {
+      "targetWeight": {
+        "type": "num"
+      }
+    }
+  },
+  "feedbackTooLight": "Halka laga (Too Light)",
+  "feedbackJustRight": "Sahi laga (Just Right)",
+  "feedbackTooHeavy": "Bhari laga (Too Heavy)",
+  "feedbackSaved": "Feedback AI review ke liye save ho gaya.",
+  "feedbackSaveBtn": "Feedback Save karein",
+  "restartWorkout": "Workout wapas shuru karein",
+  "goToPlanAndCheckProgress": "Plan par jayein aur Progress dekhein",
+  "goHomeDashboard": "Home / Dashboard par jayein",
+  "targetRepsLabel": "Target: {reps} Reps",
+  "@targetRepsLabel": {
+    "placeholders": {
+      "reps": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLeftLabel": "Bacha hua Samay: {timerValue} s",
+  "@timeLeftLabel": {
+    "placeholders": {
+      "timerValue": {
+        "type": "int"
+      }
+    }
+  },
+  "pause": "Rokein (Pause)",
+  "resume": "Chalu karein (Resume)",
+  "skipTime": "Timer skip karein",
+  "tooHard": "Too Hard (Mushkil)",
+  "tooEasy": "Too Easy (Aasan)",
+  "skipRest": "Rest khatam karein",
+  "dashboardRefreshed": "Dashboard Refresh ho gaya",
+  "dashboardBuildManuallyTooltip": "Manually banayein",
+  "dashboardBuildWorkout": "Workout banayein",
+  "dashboardBuildPlan": "Plan banayein",
+  "dashboardImportWorkoutTooltip": "Workout Import karein",
+  "aiBuildingWorkout": "AI aapka workout bana raha hai...",
+  "resumeActiveWorkout": "Chalu workout wapas shuru karein",
+  "searchPlansExercisesHint": "Plans aur exercises dhoondein...",
+  "myTrainingPlans": "Mere Training Plans",
+  "weeksGoalLabel": "{weeks} Hafte • {goal}",
+  "@weeksGoalLabel": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "daysCount": "{count} Din",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connectionInterrupted": "Connection Interrupted",
+  "failedToReachAi": "AI servers se connect nahi ho saka.\n\n{error}",
+  "@failedToReachAi": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgain": "Dobara koshish karein",
+  "oneWorkoutBtn": "1 Workout",
+  "fullPlanBtn": "Full Plan",
+  "preferences": "Preferences (Pasand)",
+  "englishSubtitle": "Standard English",
+  "hinglishSubtitle": "Aam Bol-chaal ki Hinglish",
+  "next": "Aage badhein",
+  "styleSubtitle": "Aapke paas kaun-kaun se equipment hain?",
+  "aiConfigGetKeyStepsDetail": "\"Create API Key\" par tap karein, ek project chunein ya banayein, aur naya key generate karein.",
+  "pleaseEnterApiKey": "Kripya ek API Key enter karein, ya skip karein.",
+  "aiConfigGetKeyStep3": "Copy karein aur yahan neeche paste karein.",
+  "openPrefix": "",
+  "andSignIn": " par jaayein aur sign in karein.",
+  "refreshModels": "Models refresh karein",
+  "apiKeySaved": "API Key save ho gayi hai!",
+  "welcomeNoBackupFresh": "Koi backup nahi mila. Nayi shuruvaat karte hain!",
+  "connectingToDrive": "Google Drive se connect ho raha hai...",
+  "restoringData": "Aapka profile aur workouts restore ho rahe hain...",
+  "skipForNow": "Abhi ke liye chhodein",
+  "weeklyConsistencyTitle": "Weekly Consistency",
+  "workoutsCompletedThisWeek": "Aapne is hafte {count} workouts poore kiye! 💪",
+  "@workoutsCompletedThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readyToCrushGoals": "Kya aap is hafte goals poore karne ke liye taiyaar hain?",
+  "workoutsCount": "{count} workouts",
+  "@workoutsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "volumeLiftedTitle": "Wazan Uthaya (kg)",
+  "volumeMovedThisWeek": "Aapne is hafte {volume} kg wazan uthaya!",
+  "@volumeMovedThisWeek": {
+    "placeholders": {
+      "volume": {
+        "type": "int"
+      }
+    }
+  },
+  "connectCloudBackupTitle": "Cloud Backup Connect Karein",
+  "connectCloudBackupDesc": "Apni personal Google Drive par automatic backup aur sync enable karne ke liye Google se sign in karein.",
+  "connectGoogleDriveBtn": "Google Drive Connect Karein",
+  "driveConnectionFailed": "Drive connection fail ho gaya. Kripya dobara koshish karein.",
+  "restoreFailed": "Restore nahi ho saka.",
+  "welcomeBackTitle": "Wapas Swagat Hai! 🎉",
+  "restoreSuccessWeightPrompt": "Aapki history mil gayi. Kya aapka wazan abhi bhi yahi hai?",
+  "updateWeightNow": "Weight Update Karein",
+  "looksGood": "Sahi Hai!"
 }

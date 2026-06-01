@@ -26,50 +26,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aiGeneratorHint => 'Jaise: Heavy Chest Day';
 
   @override
-  String get aiGeneratorHelperText =>
-      'Gemini is hisaab se Ek Custom Plan banayega.';
-
-  @override
   String get cancel => 'Rehne do';
 
   @override
   String get generate => 'Banao';
 
   @override
-  String get heavyChestDay => 'Zabardast Chest Day';
-
-  @override
   String get workoutStarted =>
       'Workout shuru ho gaya hai. Chalo shuru karte hain!';
 
   @override
-  String get workoutPaused => 'Workout ruk gaya hai.';
-
-  @override
-  String get workoutStopped => 'Workout khatam. Aaj badhiya kaam kiya!';
-
-  @override
   String get workoutComplete => 'Workout poora hua. Shabaash!';
-
-  @override
-  String nextUp(Object name, Object reps, Object setNum, Object total) {
-    return 'Ab agli exercise: $name. Set $setNum of $total. Target hai $reps reps.';
-  }
-
-  @override
-  String setCompleteRest(Object seconds) {
-    return 'Set poora hua. Ab $seconds seconds rest karo.';
-  }
-
-  @override
-  String exerciseCompleteRest(Object seconds) {
-    return 'Exercise poori hui. Ab $seconds seconds rest karo.';
-  }
-
-  @override
-  String restOver(Object setNum) {
-    return 'Rest khatam. Chalo set $setNum shuru karein!';
-  }
 
   @override
   String get finishSet => 'SET POORA HUA';
@@ -79,9 +46,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get restTime => 'Aaraam ka samay';
-
-  @override
-  String get getReady => 'Taiyaar ho jao...';
 
   @override
   String get genderTitle => 'Aapka gender kya hai?';
@@ -104,9 +68,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get startFresh => 'Nayi Shuruvaat';
-
-  @override
-  String get chooseLanguageTitle => 'Bhasha Chunein';
 
   @override
   String get chooseLanguageSub =>
@@ -154,9 +115,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get weightLabel => 'Weight (Wazan) - kg';
-
-  @override
-  String get finishSetup => 'Setup Poora Karein';
 
   @override
   String get genderOther => 'Anya / Batana nahi chahte';
@@ -576,19 +534,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aiConfigTitle => 'AI ke liye Key Configure karein (BYOK)';
 
   @override
-  String get syncing => 'Sync ho raha hai...';
+  String get aiConfigSubTitle =>
+      'AI Workout plan banane ke liye aapki apni Gemini API Key daalein aur Gemini Model chunein.';
 
   @override
-  String get errorLoading => 'Load hone mein error';
+  String get aiConfigGetKey => 'Gemini API key kaise paayein:';
 
   @override
   String get geminiAPICreds => 'Gemini  API Credentials';
 
   @override
   String get customGeminiKey => 'Aapki Gemini API Key';
-
-  @override
-  String get apiKeySaved => 'API Key save ho gayi hai!';
 
   @override
   String get apiKeyDisclaimer =>
@@ -655,9 +611,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get loggedOut => 'Ab aap Google Drive se alag ho gaye hain.';
 
   @override
-  String get signOutDesc => 'Google Drive se sign out karein';
-
-  @override
   String get dangerZone => 'Danger Zone';
 
   @override
@@ -700,7 +653,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get restoreComplete => 'Restore poora hua!';
 
   @override
-  String get restoreFailed => 'Restore fail ho gaya.';
+  String get restoreFailed => 'Restore nahi ho saka.';
 
   @override
   String get cloudRestoreTitle => 'Cloud Restore';
@@ -722,9 +675,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signedInAs => 'Drive se Judey hain';
 
   @override
-  String get signInWithGoogle => 'Google se Sign in karein';
-
-  @override
   String get backupOverwriteTitle => 'Cloud Backup Overwrite Karein?';
 
   @override
@@ -743,4 +693,270 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get restoreDataBtn => 'Data Restore Karein';
+
+  @override
+  String get aiGuardKeyRequired => 'Gemini Key configure karein';
+
+  @override
+  String get aiGuardKeyRequiredDesc =>
+      'Workout Minds bilkul free hai aur local-first chalta hai!\n\nAI plans banane aur optimize karne ke liye, settings mein apni personal free Google Gemini API key enter karein.';
+
+  @override
+  String get aiGuardSetUpKey => 'Key Set Up karein';
+
+  @override
+  String get cannotReadFile => 'Workout Minds is file ko nahi padh sakta.';
+
+  @override
+  String get activeWorkoutStatus => 'Workout ka Status';
+
+  @override
+  String activeWorkoutExerciseProgress(int currEx, int totalEx) {
+    return '$currEx of $totalEx Exercise';
+  }
+
+  @override
+  String activeWorkoutWorkingOnSet(int currSet, int totalSets) {
+    return 'Set $currSet of $totalSets par kaam chal raha hai';
+  }
+
+  @override
+  String get close => 'Band karein';
+
+  @override
+  String get feedbackTooEasyTitle => 'Bahut Aasan!';
+
+  @override
+  String get feedbackTooHardTitle => 'Bahut Mushkil!';
+
+  @override
+  String feedbackCapacityInstructions(String exName) {
+    return 'AI ko $exName ke liye apni sahi capacity batayein taaki agli baar behtar plan ban sake.';
+  }
+
+  @override
+  String feedbackMaxCapacityReps(int actualReps) {
+    return 'Mera Max Capacity hai: $actualReps Reps';
+  }
+
+  @override
+  String feedbackMaxCapacityDuration(int actualDuration) {
+    return 'Mera Max Capacity hai: $actualDuration Seconds';
+  }
+
+  @override
+  String feedbackWeightFelt(num targetWeight) {
+    return 'Yeh wazan ($targetWeight kg) kaisa laga:';
+  }
+
+  @override
+  String get feedbackTooLight => 'Halka laga (Too Light)';
+
+  @override
+  String get feedbackJustRight => 'Sahi laga (Just Right)';
+
+  @override
+  String get feedbackTooHeavy => 'Bhari laga (Too Heavy)';
+
+  @override
+  String get feedbackSaved => 'Feedback AI review ke liye save ho gaya.';
+
+  @override
+  String get feedbackSaveBtn => 'Feedback Save karein';
+
+  @override
+  String get restartWorkout => 'Workout wapas shuru karein';
+
+  @override
+  String get goToPlanAndCheckProgress => 'Plan par jayein aur Progress dekhein';
+
+  @override
+  String get goHomeDashboard => 'Home / Dashboard par jayein';
+
+  @override
+  String targetRepsLabel(String reps) {
+    return 'Target: $reps Reps';
+  }
+
+  @override
+  String timeLeftLabel(int timerValue) {
+    return 'Bacha hua Samay: $timerValue s';
+  }
+
+  @override
+  String get pause => 'Rokein (Pause)';
+
+  @override
+  String get resume => 'Chalu karein (Resume)';
+
+  @override
+  String get skipTime => 'Timer skip karein';
+
+  @override
+  String get tooHard => 'Too Hard (Mushkil)';
+
+  @override
+  String get tooEasy => 'Too Easy (Aasan)';
+
+  @override
+  String get skipRest => 'Rest khatam karein';
+
+  @override
+  String get dashboardRefreshed => 'Dashboard Refresh ho gaya';
+
+  @override
+  String get dashboardBuildManuallyTooltip => 'Manually banayein';
+
+  @override
+  String get dashboardBuildWorkout => 'Workout banayein';
+
+  @override
+  String get dashboardBuildPlan => 'Plan banayein';
+
+  @override
+  String get dashboardImportWorkoutTooltip => 'Workout Import karein';
+
+  @override
+  String get aiBuildingWorkout => 'AI aapka workout bana raha hai...';
+
+  @override
+  String get resumeActiveWorkout => 'Chalu workout wapas shuru karein';
+
+  @override
+  String get searchPlansExercisesHint => 'Plans aur exercises dhoondein...';
+
+  @override
+  String get myTrainingPlans => 'Mere Training Plans';
+
+  @override
+  String weeksGoalLabel(int weeks, String goal) {
+    return '$weeks Hafte • $goal';
+  }
+
+  @override
+  String daysCount(int count) {
+    return '$count Din';
+  }
+
+  @override
+  String get connectionInterrupted => 'Connection Interrupted';
+
+  @override
+  String failedToReachAi(String error) {
+    return 'AI servers se connect nahi ho saka.\n\n$error';
+  }
+
+  @override
+  String get tryAgain => 'Dobara koshish karein';
+
+  @override
+  String get oneWorkoutBtn => '1 Workout';
+
+  @override
+  String get fullPlanBtn => 'Full Plan';
+
+  @override
+  String get preferences => 'Preferences (Pasand)';
+
+  @override
+  String get englishSubtitle => 'Standard English';
+
+  @override
+  String get hinglishSubtitle => 'Aam Bol-chaal ki Hinglish';
+
+  @override
+  String get next => 'Aage badhein';
+
+  @override
+  String get styleSubtitle => 'Aapke paas kaun-kaun se equipment hain?';
+
+  @override
+  String get aiConfigGetKeyStepsDetail =>
+      '\"Create API Key\" par tap karein, ek project chunein ya banayein, aur naya key generate karein.';
+
+  @override
+  String get pleaseEnterApiKey =>
+      'Kripya ek API Key enter karein, ya skip karein.';
+
+  @override
+  String get aiConfigGetKeyStep3 =>
+      'Copy karein aur yahan neeche paste karein.';
+
+  @override
+  String get openPrefix => '';
+
+  @override
+  String get andSignIn => ' par jaayein aur sign in karein.';
+
+  @override
+  String get refreshModels => 'Models refresh karein';
+
+  @override
+  String get apiKeySaved => 'API Key save ho gayi hai!';
+
+  @override
+  String get welcomeNoBackupFresh =>
+      'Koi backup nahi mila. Nayi shuruvaat karte hain!';
+
+  @override
+  String get connectingToDrive => 'Google Drive se connect ho raha hai...';
+
+  @override
+  String get restoringData =>
+      'Aapka profile aur workouts restore ho rahe hain...';
+
+  @override
+  String get skipForNow => 'Abhi ke liye chhodein';
+
+  @override
+  String get weeklyConsistencyTitle => 'Weekly Consistency';
+
+  @override
+  String workoutsCompletedThisWeek(int count) {
+    return 'Aapne is hafte $count workouts poore kiye! 💪';
+  }
+
+  @override
+  String get readyToCrushGoals =>
+      'Kya aap is hafte goals poore karne ke liye taiyaar hain?';
+
+  @override
+  String workoutsCount(int count) {
+    return '$count workouts';
+  }
+
+  @override
+  String get volumeLiftedTitle => 'Wazan Uthaya (kg)';
+
+  @override
+  String volumeMovedThisWeek(int volume) {
+    return 'Aapne is hafte $volume kg wazan uthaya!';
+  }
+
+  @override
+  String get connectCloudBackupTitle => 'Cloud Backup Connect Karein';
+
+  @override
+  String get connectCloudBackupDesc =>
+      'Apni personal Google Drive par automatic backup aur sync enable karne ke liye Google se sign in karein.';
+
+  @override
+  String get connectGoogleDriveBtn => 'Google Drive Connect Karein';
+
+  @override
+  String get driveConnectionFailed =>
+      'Drive connection fail ho gaya. Kripya dobara koshish karein.';
+
+  @override
+  String get welcomeBackTitle => 'Wapas Swagat Hai! 🎉';
+
+  @override
+  String get restoreSuccessWeightPrompt =>
+      'Aapki history mil gayi. Kya aapka wazan abhi bhi yahi hai?';
+
+  @override
+  String get updateWeightNow => 'Weight Update Karein';
+
+  @override
+  String get looksGood => 'Sahi Hai!';
 }

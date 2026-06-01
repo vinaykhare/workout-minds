@@ -178,9 +178,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           onTap: () {
             ref.invalidate(dashboardControllerProvider);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Dashboard Refreshed'),
-                duration: Duration(seconds: 1),
+              SnackBar(
+                content: Text(l10n.dashboardRefreshed),
+                duration: const Duration(seconds: 1),
                 behavior: SnackBarBehavior.floating,
               ),
             );
@@ -190,7 +190,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.edit_note),
-            tooltip: 'Build Manually',
+            tooltip: l10n.dashboardBuildManuallyTooltip,
             onSelected: (value) async {
               if (value == 'workout') {
                 ref.read(workoutDraftProvider.notifier).loadExercises([]);
@@ -216,23 +216,23 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'workout',
                 child: Row(
                   children: [
-                    Icon(Icons.fitness_center, size: 20),
-                    SizedBox(width: 12),
-                    Text('Build Workout'),
+                    const Icon(Icons.fitness_center, size: 20),
+                    const SizedBox(width: 12),
+                    Text(l10n.dashboardBuildWorkout),
                   ],
                 ),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'plan',
                 child: Row(
                   children: [
-                    Icon(Icons.calendar_month, size: 20),
-                    SizedBox(width: 12),
-                    Text('Build Plan'),
+                    const Icon(Icons.calendar_month, size: 20),
+                    const SizedBox(width: 12),
+                    Text(l10n.dashboardBuildPlan),
                   ],
                 ),
               ),
@@ -250,7 +250,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.import_export),
-            tooltip: 'Import Workout',
+            tooltip: l10n.dashboardImportWorkoutTooltip,
             onPressed: () async {
               final workoutData = await ref
                   .read(workoutShareProvider)
@@ -304,7 +304,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.settings),
-            tooltip: 'Settings & Profile',
+            tooltip: l10n.settingsAndProfile,
             onPressed: () {
               Navigator.push(
                 context,
@@ -403,15 +403,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           if (dashboardState.isLoading)
             Container(
               color: Colors.black54,
-              child: const Center(
+              child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 16),
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: 16),
                     Text(
-                      'AI is building your workout...',
-                      style: TextStyle(color: Colors.white, fontSize: 16),
+                      l10n.aiBuildingWorkout,
+                      style: const TextStyle(color: Colors.white, fontSize: 16),
                     ),
                   ],
                 ),
@@ -438,9 +438,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               backgroundColor: Colors.green.shade600,
               foregroundColor: Colors.white,
               icon: const Icon(Icons.fitness_center),
-              label: const Text(
-                'Resume Active Workout',
-                style: TextStyle(fontWeight: FontWeight.bold),
+              label: Text(
+                l10n.resumeActiveWorkout,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             );
           }
@@ -555,9 +555,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         l10n.cancel,
                         style: const TextStyle(color: Colors.grey),
                       ),
-                    ),
-                    TextButton(
-                      child: const Text('1 Workout'),
+                    ),                    TextButton(
+                      child: Text(l10n.oneWorkoutBtn),
                       onPressed: () async {
                         final prompt = promptController.text.trim();
                         if (prompt.isEmpty) return;
@@ -588,9 +587,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                 context: dialogContext,
                                 barrierDismissible: false,
                                 builder: (ctx) => AlertDialog(
-                                  title: const Text('Connection Interrupted'),
+                                  title: Text(l10n.connectionInterrupted),
                                   content: Text(
-                                    'Failed to reach AI servers.\n\n${e.toString().replaceAll('Exception: ', '')}',
+                                    l10n.failedToReachAi(e.toString().replaceAll('Exception: ', '')),
                                   ),
                                   actions: [
                                     TextButton(
@@ -606,7 +605,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                     FilledButton.icon(
                                       icon: const Icon(Icons.refresh),
                                       onPressed: () => Navigator.pop(ctx, true),
-                                      label: const Text('Try Again'),
+                                      label: Text(l10n.tryAgain),
                                     ),
                                   ],
                                 ),
@@ -614,7 +613,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
                               // Break loop if they cancel
                               if (shouldRetry != true) {
-                                break;
+                                  break;
                               }
                             }
                           }
@@ -623,7 +622,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ),
                     FilledButton.icon(
                       icon: const Icon(Icons.calendar_month, size: 18),
-                      label: const Text('Full Plan'),
+                      label: Text(l10n.fullPlanBtn),
                       onPressed: () async {
                         final prompt = promptController.text.trim();
                         if (prompt.isEmpty) return;
@@ -671,9 +670,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                 context: dialogContext,
                                 barrierDismissible: false,
                                 builder: (ctx) => AlertDialog(
-                                  title: const Text('Connection Interrupted'),
+                                  title: Text(l10n.connectionInterrupted),
                                   content: Text(
-                                    'Failed to reach AI servers.\n\n${e.toString().replaceAll('Exception: ', '')}',
+                                    l10n.failedToReachAi(e.toString().replaceAll('Exception: ', '')),
                                   ),
                                   actions: [
                                     TextButton(
@@ -689,7 +688,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                     FilledButton.icon(
                                       icon: const Icon(Icons.refresh),
                                       onPressed: () => Navigator.pop(ctx, true),
-                                      label: const Text('Try Again'),
+                                      label: Text(l10n.tryAgain),
                                     ),
                                   ],
                                 ),
@@ -742,12 +741,13 @@ class _DashboardSearchBarState extends ConsumerState<_DashboardSearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: TextField(
         controller: _controller,
         decoration: InputDecoration(
-          hintText: 'Search plans & exercises...',
+          hintText: l10n.searchPlansExercisesHint,
           prefixIcon: const Icon(Icons.search),
           filled: true,
           fillColor: Theme.of(
@@ -776,6 +776,7 @@ class _PlansListSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final plansAsync = ref.watch(plansStreamProvider);
     final currentSearchQuery = ref.watch(dashboardSearchQueryProvider);
 
@@ -791,11 +792,11 @@ class _PlansListSection extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 24, 16, 8),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
               child: Text(
-                'My Training Plans',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                l10n.myTrainingPlans,
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
             SizedBox(
@@ -840,7 +841,7 @@ class _PlansListSection extends ConsumerWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                '${plan.totalWeeks} Weeks • ${plan.goal ?? "General"}',
+                                l10n.weeksGoalLabel(plan.totalWeeks, plan.goal ?? "General"),
                                 style: TextStyle(
                                   color: Theme.of(context)
                                       .colorScheme
@@ -857,7 +858,7 @@ class _PlansListSection extends ConsumerWidget {
                                   const Icon(Icons.calendar_month, size: 16),
                                   const SizedBox(width: 4),
                                   Text(
-                                    '${plan.totalWeeks * 7} Days',
+                                    l10n.daysCount(plan.totalWeeks * 7),
                                     style: const TextStyle(fontSize: 12),
                                   ),
                                 ],

@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:workout_minds/core/l10n/app_localizations.dart';
 import '../../repositories/providers.dart'; // Ensure this path is correct!
 
 class WeeklyProgressCard extends ConsumerWidget {
@@ -11,6 +12,7 @@ class WeeklyProgressCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // 1. Listen to your actual database provider
     final weeklyStatsAsync = ref.watch(weeklyStatsProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     final primaryColor = Theme.of(context).colorScheme.primary;
     final surfaceColor = Theme.of(context).colorScheme.surfaceContainerHighest;
@@ -50,16 +52,16 @@ class WeeklyProgressCard extends ConsumerWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Weekly Consistency',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                Text(
+                  l10n.weeklyConsistencyTitle,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 // Dynamic motivational subtitle
                 Text(
                   totalWorkouts > 0
-                      ? 'You completed ${totalWorkouts.toInt()} workouts this week! 💪'
-                      : 'Ready to crush some goals this week?',
+                      ? l10n.workoutsCompletedThisWeek(totalWorkouts.toInt())
+                      : l10n.readyToCrushGoals,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -76,7 +78,7 @@ class WeeklyProgressCard extends ConsumerWidget {
                         touchTooltipData: BarTouchTooltipData(
                           getTooltipItem: (group, groupIndex, rod, rodIndex) {
                             return BarTooltipItem(
-                              '${rod.toY.toInt()} workouts',
+                              l10n.workoutsCount(rod.toY.toInt()),
                               const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,

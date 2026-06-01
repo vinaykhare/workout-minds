@@ -40,9 +40,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _handleRestore() async {
+    final l10n = AppLocalizations.of(context)!;
     setState(() {
       _isLoading = true;
-      _statusText = 'Connecting to Google Drive...';
+      _statusText = l10n.connectingToDrive;
     });
 
     final syncService = ref.read(driveSyncProvider);
@@ -53,8 +54,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     if (!backupExists) {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No backup found. Let\'s start fresh!'),
+        SnackBar(
+          content: Text(l10n.welcomeNoBackupFresh),
           backgroundColor: Colors.orange,
         ),
       );
@@ -65,7 +66,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       return;
     }
 
-    setState(() => _statusText = 'Restoring your profile and workouts...');
+    setState(() => _statusText = l10n.restoringData);
     final restoredJson = await syncService.restoreFromCloud();
 
     if (!mounted) return;
@@ -87,8 +88,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     } else {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Restore failed.'),
+        SnackBar(
+          content: Text(l10n.restoreFailed),
           backgroundColor: Colors.redAccent,
         ),
       );
@@ -97,7 +98,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
 
   void _showWeightConfirmation(double lastKnownWeight) {
     double currentWeight = lastKnownWeight;
-    final isHi = ref.read(userProfileProvider).appLocale == 'hi';
+    final l10n = AppLocalizations.of(context)!;
 
     showDialog(
       context: context,
@@ -107,18 +108,16 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           builder: (context, ref, child) {
             final weightChanged = currentWeight != lastKnownWeight;
             final btnText = weightChanged
-                ? (isHi ? 'Weight Update Karein' : 'Update Weight Now')
-                : (isHi ? 'Sahi Hai!' : 'Looks Good!');
+                ? l10n.updateWeightNow
+                : l10n.looksGood;
 
             return AlertDialog(
-              title: Text(isHi ? 'Wapas Swagat Hai! 🎉' : 'Welcome Back! 🎉'),
+              title: Text(l10n.welcomeBackTitle),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    isHi
-                        ? 'Aapki history mil gayi. Kya aapka wazan abhi bhi yahi hai?'
-                        : 'We successfully restored your workout history. Is your weight still accurate?',
+                    l10n.restoreSuccessWeightPrompt,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
@@ -209,7 +208,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'Connect Cloud Backup',
+                      l10n.connectCloudBackupTitle,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 36,
@@ -218,10 +217,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Sign in with Google to enable automatic backups and sync your workouts across devices via your personal Google Drive.',
+                    Text(
+                      l10n.connectCloudBackupDesc,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         color: Colors.grey,
                         height: 1.5,
@@ -236,16 +235,24 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                           builder: (context) =>
                               const Center(child: CircularProgressIndicator()),
                         );
-                        final success = await ref
-                            .read(driveSyncProvider)
-                            .signIn();
+                        bool success = false;
+                        try {
+                          success = await ref
+                              .read(driveSyncProvider)
+                              .signIn();
+                        } catch (e) {
+                          debugPrint('Sign in error: $e');
+                        } finally {
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                          }
+                        }
                         if (context.mounted) {
-                          Navigator.pop(context);
                           if (!success) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
+                              SnackBar(
                                 content: Text(
-                                  'Drive connection failed. Please try again.',
+                                  l10n.driveConnectionFailed,
                                 ),
                                 backgroundColor: Colors.redAccent,
                               ),
@@ -256,7 +263,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         }
                       },
                       icon: const Icon(Icons.login),
-                      label: const Text('Connect Google Drive'),
+                      label: Text(l10n.connectGoogleDriveBtn),
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.blueAccent,
                         padding: const EdgeInsets.all(20),
@@ -269,9 +276,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     const SizedBox(height: 16),
                     TextButton(
                       onPressed: () => setState(() => _hasSkippedSignIn = true),
-                      child: const Text(
-                        'Skip for now',
-                        style: TextStyle(color: Colors.grey, fontSize: 16),
+                      child: Text(
+                        l10n.skipForNow,
+                        style: const TextStyle(color: Colors.grey, fontSize: 16),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -413,7 +420,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb || Platform.isWindows) {
+    if (kIsWeb || Platform.isWindows || _hasSkippedSignIn) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _startFresh());
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }

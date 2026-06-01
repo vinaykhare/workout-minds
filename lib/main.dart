@@ -146,9 +146,11 @@ class _WorkoutMindsAppState extends ConsumerState<WorkoutMindsApp>
       }
     } else {
       ReceiveSharingIntent.instance.reset();
+      final l10n = mounted ? AppLocalizations.of(context) : null;
+      final errorMsg = l10n?.cannotReadFile ?? 'Workout Minds cannot read this file.';
       _scaffoldMessengerKey.currentState?.showSnackBar(
-        const SnackBar(
-          content: Text('Workout Minds cannot read this file.'),
+        SnackBar(
+          content: Text(errorMsg),
           backgroundColor: Colors.redAccent,
         ),
       );

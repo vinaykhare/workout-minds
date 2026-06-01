@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:workout_minds/core/l10n/app_localizations.dart';
 import '../../repositories/providers.dart';
 
 class VolumeProgressCard extends ConsumerWidget {
@@ -12,6 +13,7 @@ class VolumeProgressCard extends ConsumerWidget {
     final logsAsync = ref.watch(weeklyStatsProvider);
     final primaryColor = Colors.deepPurpleAccent;
     final surfaceColor = Theme.of(context).colorScheme.surfaceContainerHighest;
+    final l10n = AppLocalizations.of(context)!;
 
     return logsAsync.when(
       loading: () => const SizedBox.shrink(),
@@ -69,16 +71,16 @@ class VolumeProgressCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Volume Lifted (kg)',
-                      style: TextStyle(
+                    Text(
+                      l10n.volumeLiftedTitle,
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'You moved ${totalWeeklyVolume.toInt()} kg this week!',
+                      l10n.volumeMovedThisWeek(totalWeeklyVolume.toInt()),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),

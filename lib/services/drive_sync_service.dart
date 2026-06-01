@@ -78,7 +78,7 @@ class DriveSyncService {
 
       if (_currentUser == null) {
         if (_googleSignIn.supportsAuthenticate()) {
-          await _googleSignIn.authenticate();
+          _currentUser = await _googleSignIn.authenticate();
         } else {
           return null;
         }

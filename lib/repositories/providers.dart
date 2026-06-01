@@ -1,6 +1,7 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'package:drift/drift.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'package:workout_minds/data/local/database.dart';
@@ -30,9 +31,9 @@ final driveSyncProvider = Provider<DriveSyncService>((ref) {
 final aiModelProvider = Provider<GenerativeModel>((ref) {
   final profile = ref.watch(userProfileProvider);
 
-  final defaultDevKey = dotenv.env['GEMINI_API_KEY'] ?? '';
-  final defaultModelName = dotenv.env['MODEL_NAME'] ?? 'gemini-2.5-flash-lite';
-
+  final defaultDevKey = '';
+  // final defaultModelName = 'gemini-2.5-flash-lite';
+  final defaultModelName = '';
   final activeApiKey = profile.customApiKey.isNotEmpty
       ? profile.customApiKey
       : defaultDevKey;
@@ -98,10 +99,10 @@ final aiModelProvider = Provider<GenerativeModel>((ref) {
 final aiPlanModelProvider = Provider<GenerativeModel>((ref) {
   final profile = ref.watch(userProfileProvider);
 
-  final defaultDevKey = dotenv.env['GEMINI_API_KEY'] ?? '';
+  final defaultDevKey = '';
   // Note: For complex multi-layered JSON like this, 'gemini-2.5-flash' handles it best!
-  final defaultModelName = dotenv.env['MODEL_NAME'] ?? 'gemini-2.5-flash';
-
+  // final defaultModelName = 'gemini-2.5-flash';
+  final defaultModelName = '';
   final activeApiKey = profile.customApiKey.isNotEmpty
       ? profile.customApiKey
       : defaultDevKey;
@@ -328,4 +329,44 @@ final recentPlanLogsProvider = StreamProvider<List<PlanLogData>>((ref) {
   return ref.read(databaseProvider).watchRecentPlanLogs();
 });
 
-// REMOVED: firestoreCreditsProvider and authStateProvider infrastructure blocks entirely pruned.
+Future<List<String>> fetchAvailableGeminiModels(String apiKey) async {
+  if (apiKey.trim().isEmpty) return [];
+  try {
+    final response = await http.get(
+      Uri.parse(
+        'https://generativelanguage.googleapis.com/v1beta/models?key=$apiKey',
+      ),
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      final models = data['models'] as List<dynamic>;
+
+      // Filter for 'gemini' models that actually support text/JSON generation
+      final fetchedModels = models
+          .where(
+            (m) =>
+                m['name'].toString().contains('gemini') &&
+                m['supportedGenerationMethods'] != null &&
+                (m['supportedGenerationMethods'] as List).contains(
+                  'generateContent',
+                ),
+          )
+          .map((m) => m['name'].toString().replaceAll('models/', ''))
+          .toList();
+
+      if (fetchedModels.isNotEmpty) {
+        return fetchedModels;
+      }
+    }
+  } catch (e) {
+    // debugPrint(e.toString());
+    return [
+      'Either the API Key is invalid or there is a network connectivity issue.',
+    ];
+  }
+
+  // Safe Fallback if network fails
+  // return ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+  return [];
+}

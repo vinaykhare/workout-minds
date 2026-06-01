@@ -8,6 +8,7 @@ import 'package:workout_minds/core/l10n/app_localizations.dart';
 import 'package:workout_minds/presentation/welcome_screen.dart';
 import 'package:workout_minds/repositories/preferences_provider.dart';
 import 'package:workout_minds/repositories/providers.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   final bool scrollToBYOK;
@@ -19,18 +20,56 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   late TextEditingController _apiKeyController;
+  bool obscureApiKey = true;
   bool _isDriveConnected = false;
   String _userEmail = '';
   final GlobalKey _byokKey = GlobalKey();
 
-  final List<String> _availableModels = [
-    'gemini-2.5-flash-lite',
-    'gemini-2.5-flash',
-    'gemini-1.5-flash',
-    'gemini-1.5-pro',
-  ];
+  // List<String> _availableModels = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+  List<String> _availableModels = [];
+  // String _selectedModel = 'gemini-2.5-flash-lite';
+  String _selectedModel = "";
+  bool _isLoadingModels = false; // <-- Add this
 
-  String _selectedModel = 'gemini-2.5-flash-lite';
+  Future<void> _loadModels() async {
+    final apiKey = _apiKeyController.text.trim();
+    if (apiKey.isEmpty) {
+      if (mounted) {
+        setState(() {
+          _availableModels = [];
+          _selectedModel = "";
+        });
+      }
+      return;
+    }
+    if (mounted) {
+      setState(() => _isLoadingModels = true);
+    }
+
+    final models = await fetchAvailableGeminiModels(apiKey);
+    if (mounted) {
+      final bool isValidList =
+          models.isNotEmpty &&
+          !(models.length == 1 && models.first.contains('API Key is invalid'));
+
+      setState(() {
+        _availableModels = models;
+        if (isValidList) {
+          if (!models.contains(_selectedModel)) {
+            _selectedModel = models.first;
+          }
+        } else {
+          _selectedModel = "";
+        }
+        _isLoadingModels = false;
+      });
+      // Auto-save the fetched state ONLY if it is valid!
+      // if (isValidList) {
+      //   final profile = ref.read(userProfileProvider);
+      //   _saveAiSettings(profile, apiKey: apiKey, modelName: _selectedModel);
+      // }
+    }
+  }
 
   @override
   void initState() {
@@ -39,9 +78,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final profile = ref.read(userProfileProvider);
     _apiKeyController = TextEditingController(text: profile.customApiKey);
 
-    if (profile.customModelName.isNotEmpty &&
-        _availableModels.contains(profile.customModelName)) {
+    if (profile.customModelName.isNotEmpty) {
       _selectedModel = profile.customModelName;
+      _availableModels = [_selectedModel];
+    }
+
+    if (profile.customApiKey.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _loadModels();
+      });
     }
 
     // <-- NEW: Auto-scroll if instructed by AIGuard
@@ -109,6 +154,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final notifier = ref.read(userProfileProvider.notifier);
     final l10n = AppLocalizations.of(context)!;
     final bmiColor = _getBMIColor(profile.bmi);
+    final bool showModelDropdown =
+        !_isLoadingModels && _availableModels.isNotEmpty;
 
     ref.listen<UserProfile>(userProfileProvider, (previous, next) {
       if (previous != null &&
@@ -167,22 +214,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Icon(
-                    _isDriveConnected ? Icons.cloud_done : Icons.cloud_off,
-                    color: Colors.blueAccent,
-                  ),
-                  const SizedBox(width: 12),
-                  Text(
-                    _isDriveConnected ? l10n.signedInAs : l10n.signIn,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Icon(
+                      _isDriveConnected ? Icons.cloud_done : Icons.cloud_off,
                       color: Colors.blueAccent,
-                      fontSize: 16,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 12),
+                    Text(
+                      _isDriveConnected ? l10n.signedInAs : l10n.signIn,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blueAccent,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 8),
               Text(
@@ -496,70 +546,236 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Icon(
-                    Icons.smart_toy,
-                    size: 16,
-                    color: Colors.deepPurpleAccent,
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.smart_toy,
+                        size: 16,
+                        color: Colors.deepPurpleAccent,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        l10n.geminiAPICreds,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepPurpleAccent,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    l10n.geminiAPICreds,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.deepPurpleAccent,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      IconButton(
+                        icon: const Icon(
+                          Icons.save,
+                          color: Colors.deepPurpleAccent,
+                        ),
+                        tooltip: 'Save Gemini API Key',
+                        onPressed: () {
+                          final profile = ref.read(userProfileProvider);
+                          _saveAiSettings(
+                            profile,
+                            apiKey: _apiKeyController.text.trim(),
+                          );
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.apiKeySaved)),
+                          );
+                        },
+                      ),
+
+                      IconButton(
+                        icon: const Icon(
+                          Icons.clear_all,
+                          color: Colors.deepPurpleAccent,
+                        ),
+                        tooltip: 'Clear field',
+                        onPressed: () {
+                          _apiKeyController.clear();
+                          setState(() {
+                            _availableModels = [];
+                            _selectedModel = "";
+                          });
+                          // _saveAiSettings(profile, apiKey: "", modelName: "");
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),
               const SizedBox(height: 16),
+              if (!showModelDropdown) ...[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "1.",
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(width: 8),
+
+                    Expanded(
+                      child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(l10n.openPrefix),
+                          InkWell(
+                            onTap: () async {
+                              final url = Uri.parse(
+                                'https://aistudio.google.com/api-keys',
+                              );
+
+                              try {
+                                await launchUrl(
+                                  url,
+                                  mode: LaunchMode.inAppBrowserView,
+                                );
+                              } catch (e) {
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Could not open web browser.',
+                                      ),
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                            child: const Text(
+                              'Google AI Studio',
+                              style: TextStyle(
+                                color: Colors.blue,
+                                decoration: TextDecoration.underline,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Text(l10n.andSignIn),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+
+                // STEP 2
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text("2.", style: TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.aiConfigGetKeyStepsDetail,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+
+                // STEP 3
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text("3.", style: TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.aiConfigGetKeyStep3,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 28),
+              ],
               TextField(
                 controller: _apiKeyController,
-                obscureText: true,
+                obscureText: obscureApiKey,
+                onChanged: (val) async {
+                  if (val.trim().isEmpty) {
+                    setState(() {
+                      _availableModels = [];
+                      _selectedModel = "";
+                    });
+                    // _saveAiSettings(profile, apiKey: "", modelName: "");
+                  } else if (val.trim().length > 20) {
+                    await _loadModels();
+                  }
+                },
                 decoration: InputDecoration(
                   labelText: l10n.customGeminiKey,
                   filled: true,
                   fillColor: Theme.of(context).scaffoldBackgroundColor,
                   border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                    icon: const Icon(
-                      Icons.save,
-                      color: Colors.deepPurpleAccent,
-                    ),
-                    onPressed: () {
-                      _saveAiSettings(
-                        profile,
-                        apiKey: _apiKeyController.text.trim(),
-                      );
-                      ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text(l10n.apiKeySaved)));
-                    },
+                  suffixIcon: _isLoadingModels
+                      ? const Padding(
+                          padding: EdgeInsets.all(12),
+                          child: SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: Icon(
+                                obscureApiKey
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  obscureApiKey = !obscureApiKey;
+                                });
+                              },
+                            ),
+                            IconButton(
+                              icon: const Icon(
+                                Icons.sync,
+                                color: Colors.deepPurpleAccent,
+                              ),
+                              tooltip: l10n.refreshModels,
+                              onPressed: _loadModels,
+                            ),
+                          ],
+                        ),
+                ),
+              ),
+              if (showModelDropdown) const SizedBox(height: 16),
+              if (showModelDropdown)
+                DropdownButtonFormField<String>(
+                  isExpanded: true,
+                  initialValue: _availableModels.contains(_selectedModel)
+                      ? _selectedModel
+                      : (_availableModels.isNotEmpty
+                            ? _availableModels.first
+                            : null),
+                  decoration: InputDecoration(
+                    labelText: l10n.preferredAiModel,
+                    filled: true,
+                    fillColor: Theme.of(context).scaffoldBackgroundColor,
+                    border: const OutlineInputBorder(),
                   ),
+                  items: _availableModels.map((String model) {
+                    return DropdownMenuItem<String>(
+                      value: model,
+                      child: Text(model),
+                    );
+                  }).toList(),
+                  onChanged: (String? newValue) {
+                    if (newValue != null) {
+                      setState(() => _selectedModel = newValue);
+                      // _saveAiSettings(profile, modelName: newValue);
+                    }
+                  },
                 ),
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                initialValue: _selectedModel,
-                decoration: InputDecoration(
-                  labelText: l10n.preferredAiModel,
-                  filled: true,
-                  fillColor: Theme.of(context).scaffoldBackgroundColor,
-                  border: const OutlineInputBorder(),
-                ),
-                items: _availableModels.map((String model) {
-                  return DropdownMenuItem<String>(
-                    value: model,
-                    child: Text(model),
-                  );
-                }).toList(),
-                onChanged: (String? newValue) {
-                  if (newValue != null) {
-                    setState(() => _selectedModel = newValue);
-                    _saveAiSettings(profile, modelName: newValue);
-                  }
-                },
-              ),
               const SizedBox(height: 8),
               Text(
                 l10n.apiKeyDisclaimer,
@@ -1012,23 +1228,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
           title: Text(l10n.updateTitle(title)),
-          content: RadioGroup<String>(
-            groupValue: tempValue,
-            onChanged: (val) {
-              if (val != null) {
-                setState(() => tempValue = val);
-              }
-            },
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: options.entries
-                  .map(
-                    (entry) => RadioListTile<String>(
-                      title: Text(entry.value),
-                      value: entry.key,
-                    ),
-                  )
-                  .toList(),
+          content: SingleChildScrollView(
+            child: RadioGroup<String>(
+              groupValue: tempValue,
+              onChanged: (val) {
+                if (val != null) {
+                  setState(() => tempValue = val);
+                }
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: options.entries
+                    .map(
+                      (entry) => RadioListTile<String>(
+                        title: Text(entry.value),
+                        value: entry.key,
+                      ),
+                    )
+                    .toList(),
+              ),
             ),
           ),
           actions: [
@@ -1272,25 +1490,27 @@ class _SyncProgressDialogState extends ConsumerState<SyncProgressDialog> {
       title: Text(
         widget.isBackup ? l10n.cloudBackupTitle : l10n.cloudRestoreTitle,
       ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (_isProcessing)
-            const LinearProgressIndicator()
-          else if (_isSuccess)
-            const Icon(Icons.check_circle, color: Colors.green, size: 64)
-          else
-            const Icon(Icons.error, color: Colors.redAccent, size: 64),
-          const SizedBox(height: 24),
-          Text(
-            _getLocalizedStatus(l10n),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: _isProcessing ? FontWeight.normal : FontWeight.bold,
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_isProcessing)
+              const LinearProgressIndicator()
+            else if (_isSuccess)
+              const Icon(Icons.check_circle, color: Colors.green, size: 64)
+            else
+              const Icon(Icons.error, color: Colors.redAccent, size: 64),
+            const SizedBox(height: 24),
+            Text(
+              _getLocalizedStatus(l10n),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: _isProcessing ? FontWeight.normal : FontWeight.bold,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       actions: [
         if (!_isProcessing)

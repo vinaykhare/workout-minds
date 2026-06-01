@@ -128,12 +128,6 @@ abstract class AppLocalizations {
   /// **'e.g. Heavy Chest Day'**
   String get aiGeneratorHint;
 
-  /// No description provided for @aiGeneratorHelperText.
-  ///
-  /// In en, this message translates to:
-  /// **'Gemini will build a custom plan based on this.'**
-  String get aiGeneratorHelperText;
-
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
@@ -146,59 +140,17 @@ abstract class AppLocalizations {
   /// **'Generate'**
   String get generate;
 
-  /// No description provided for @heavyChestDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Heavy Chest Day'**
-  String get heavyChestDay;
-
   /// No description provided for @workoutStarted.
   ///
   /// In en, this message translates to:
   /// **'Workout started. Let\'s crush it!'**
   String get workoutStarted;
 
-  /// No description provided for @workoutPaused.
-  ///
-  /// In en, this message translates to:
-  /// **'Workout paused.'**
-  String get workoutPaused;
-
-  /// No description provided for @workoutStopped.
-  ///
-  /// In en, this message translates to:
-  /// **'Workout stopped. Great job today!'**
-  String get workoutStopped;
-
   /// No description provided for @workoutComplete.
   ///
   /// In en, this message translates to:
   /// **'Workout complete. Fantastic job today!'**
   String get workoutComplete;
-
-  /// No description provided for @nextUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Next up: {name}. Set {setNum} of {total}. Target is {reps} reps.'**
-  String nextUp(Object name, Object reps, Object setNum, Object total);
-
-  /// No description provided for @setCompleteRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Set complete. Rest for {seconds} seconds.'**
-  String setCompleteRest(Object seconds);
-
-  /// No description provided for @exerciseCompleteRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise complete. Rest for {seconds} seconds.'**
-  String exerciseCompleteRest(Object seconds);
-
-  /// No description provided for @restOver.
-  ///
-  /// In en, this message translates to:
-  /// **'Rest is over. Let\'s start set {setNum}!'**
-  String restOver(Object setNum);
 
   /// No description provided for @finishSet.
   ///
@@ -217,12 +169,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rest Time'**
   String get restTime;
-
-  /// No description provided for @getReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Get Ready...'**
-  String get getReady;
 
   /// No description provided for @genderTitle.
   ///
@@ -265,12 +211,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start Fresh'**
   String get startFresh;
-
-  /// No description provided for @chooseLanguageTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose Language'**
-  String get chooseLanguageTitle;
 
   /// No description provided for @chooseLanguageSub.
   ///
@@ -361,12 +301,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weight (kg)'**
   String get weightLabel;
-
-  /// No description provided for @finishSetup.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish Setup'**
-  String get finishSetup;
 
   /// No description provided for @genderOther.
   ///
@@ -1124,17 +1058,17 @@ abstract class AppLocalizations {
   /// **'AI Configuration (BYOK)'**
   String get aiConfigTitle;
 
-  /// No description provided for @syncing.
+  /// No description provided for @aiConfigSubTitle.
   ///
   /// In en, this message translates to:
-  /// **'Syncing...'**
-  String get syncing;
+  /// **'To generate your workout plans with AI, enter your own Gemini API key and select a Gemini model.'**
+  String get aiConfigSubTitle;
 
-  /// No description provided for @errorLoading.
+  /// No description provided for @aiConfigGetKey.
   ///
   /// In en, this message translates to:
-  /// **'Error loading'**
-  String get errorLoading;
+  /// **'How to get your Gemini API key:'**
+  String get aiConfigGetKey;
 
   /// No description provided for @geminiAPICreds.
   ///
@@ -1147,12 +1081,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Gemini API Key'**
   String get customGeminiKey;
-
-  /// No description provided for @apiKeySaved.
-  ///
-  /// In en, this message translates to:
-  /// **'API Key Saved Successfully!'**
-  String get apiKeySaved;
 
   /// No description provided for @apiKeyDisclaimer.
   ///
@@ -1274,12 +1202,6 @@ abstract class AppLocalizations {
   /// **'Disconnected from Google Drive'**
   String get loggedOut;
 
-  /// No description provided for @signOutDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Disconnect from Google Drive'**
-  String get signOutDesc;
-
   /// No description provided for @dangerZone.
   ///
   /// In en, this message translates to:
@@ -1361,7 +1283,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreFailed.
   ///
   /// In en, this message translates to:
-  /// **'Restore Failed.'**
+  /// **'Restore failed.'**
   String get restoreFailed;
 
   /// No description provided for @cloudRestoreTitle.
@@ -1400,12 +1322,6 @@ abstract class AppLocalizations {
   /// **'Drive Connected'**
   String get signedInAs;
 
-  /// No description provided for @signInWithGoogle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with Google'**
-  String get signInWithGoogle;
-
   /// No description provided for @backupOverwriteTitle.
   ///
   /// In en, this message translates to:
@@ -1441,6 +1357,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore Data'**
   String get restoreDataBtn;
+
+  /// No description provided for @aiGuardKeyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini Key Required'**
+  String get aiGuardKeyRequired;
+
+  /// No description provided for @aiGuardKeyRequiredDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Minds is completely free and runs local-first!\n\nTo build and optimize routines, please provide your personal free Google Gemini API key in the settings.'**
+  String get aiGuardKeyRequiredDesc;
+
+  /// No description provided for @aiGuardSetUpKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Up Key'**
+  String get aiGuardSetUpKey;
+
+  /// No description provided for @cannotReadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Minds cannot read this file.'**
+  String get cannotReadFile;
+
+  /// No description provided for @activeWorkoutStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Status'**
+  String get activeWorkoutStatus;
+
+  /// No description provided for @activeWorkoutExerciseProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {currEx} of {totalEx}'**
+  String activeWorkoutExerciseProgress(int currEx, int totalEx);
+
+  /// No description provided for @activeWorkoutWorkingOnSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Working on Set {currSet} of {totalSets}'**
+  String activeWorkoutWorkingOnSet(int currSet, int totalSets);
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @feedbackTooEasyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Too Easy!'**
+  String get feedbackTooEasyTitle;
+
+  /// No description provided for @feedbackTooHardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Too Hard!'**
+  String get feedbackTooHardTitle;
+
+  /// No description provided for @feedbackCapacityInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the AI your actual capacity for {exName} so it can adapt your next plan.'**
+  String feedbackCapacityInstructions(String exName);
+
+  /// No description provided for @feedbackMaxCapacityReps.
+  ///
+  /// In en, this message translates to:
+  /// **'My Max Capacity is: {actualReps} Reps'**
+  String feedbackMaxCapacityReps(int actualReps);
+
+  /// No description provided for @feedbackMaxCapacityDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'My Max Capacity is: {actualDuration} Seconds'**
+  String feedbackMaxCapacityDuration(int actualDuration);
+
+  /// No description provided for @feedbackWeightFelt.
+  ///
+  /// In en, this message translates to:
+  /// **'The weight ({targetWeight} kg) felt:'**
+  String feedbackWeightFelt(num targetWeight);
+
+  /// No description provided for @feedbackTooLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Too Light'**
+  String get feedbackTooLight;
+
+  /// No description provided for @feedbackJustRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Just Right'**
+  String get feedbackJustRight;
+
+  /// No description provided for @feedbackTooHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too Heavy'**
+  String get feedbackTooHeavy;
+
+  /// No description provided for @feedbackSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback saved for AI review.'**
+  String get feedbackSaved;
+
+  /// No description provided for @feedbackSaveBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Feedback'**
+  String get feedbackSaveBtn;
+
+  /// No description provided for @restartWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart Workout'**
+  String get restartWorkout;
+
+  /// No description provided for @goToPlanAndCheckProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Plan & Check Progress'**
+  String get goToPlanAndCheckProgress;
+
+  /// No description provided for @goHomeDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Home / Dashboard'**
+  String get goHomeDashboard;
+
+  /// No description provided for @targetRepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {reps} Reps'**
+  String targetRepsLabel(String reps);
+
+  /// No description provided for @timeLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Left: {timerValue} s'**
+  String timeLeftLabel(int timerValue);
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @skipTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip Time'**
+  String get skipTime;
+
+  /// No description provided for @tooHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Too Hard'**
+  String get tooHard;
+
+  /// No description provided for @tooEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too Easy'**
+  String get tooEasy;
+
+  /// No description provided for @skipRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip Rest'**
+  String get skipRest;
+
+  /// No description provided for @dashboardRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard Refreshed'**
+  String get dashboardRefreshed;
+
+  /// No description provided for @dashboardBuildManuallyTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Manually'**
+  String get dashboardBuildManuallyTooltip;
+
+  /// No description provided for @dashboardBuildWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Workout'**
+  String get dashboardBuildWorkout;
+
+  /// No description provided for @dashboardBuildPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Plan'**
+  String get dashboardBuildPlan;
+
+  /// No description provided for @dashboardImportWorkoutTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Workout'**
+  String get dashboardImportWorkoutTooltip;
+
+  /// No description provided for @aiBuildingWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is building your workout...'**
+  String get aiBuildingWorkout;
+
+  /// No description provided for @resumeActiveWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume Active Workout'**
+  String get resumeActiveWorkout;
+
+  /// No description provided for @searchPlansExercisesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search plans & exercises...'**
+  String get searchPlansExercisesHint;
+
+  /// No description provided for @myTrainingPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'My Training Plans'**
+  String get myTrainingPlans;
+
+  /// No description provided for @weeksGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} Weeks • {goal}'**
+  String weeksGoalLabel(int weeks, String goal);
+
+  /// No description provided for @daysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Days'**
+  String daysCount(int count);
+
+  /// No description provided for @connectionInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Interrupted'**
+  String get connectionInterrupted;
+
+  /// No description provided for @failedToReachAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to reach AI servers.\n\n{error}'**
+  String failedToReachAi(String error);
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get tryAgain;
+
+  /// No description provided for @oneWorkoutBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'1 Workout'**
+  String get oneWorkoutBtn;
+
+  /// No description provided for @fullPlanBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Plan'**
+  String get fullPlanBtn;
+
+  /// No description provided for @preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences;
+
+  /// No description provided for @englishSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard English'**
+  String get englishSubtitle;
+
+  /// No description provided for @hinglishSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversational Indian English'**
+  String get hinglishSubtitle;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @styleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What equipment do you have access to?'**
+  String get styleSubtitle;
+
+  /// No description provided for @aiConfigGetKeyStepsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Create API Key\", choose or create a project, and generate a new key.'**
+  String get aiConfigGetKeyStepsDetail;
+
+  /// No description provided for @pleaseEnterApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter an API Key, or skip this step.'**
+  String get pleaseEnterApiKey;
+
+  /// No description provided for @aiConfigGetKeyStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the generated API key and paste it below.'**
+  String get aiConfigGetKeyStep3;
+
+  /// No description provided for @openPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Open '**
+  String get openPrefix;
+
+  /// No description provided for @andSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **' and sign in.'**
+  String get andSignIn;
+
+  /// No description provided for @refreshModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Models'**
+  String get refreshModels;
+
+  /// No description provided for @apiKeySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'API Key Saved Successfully!'**
+  String get apiKeySaved;
+
+  /// No description provided for @welcomeNoBackupFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup found. Let\'s start fresh!'**
+  String get welcomeNoBackupFresh;
+
+  /// No description provided for @connectingToDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Google Drive...'**
+  String get connectingToDrive;
+
+  /// No description provided for @restoringData.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring your profile and workouts...'**
+  String get restoringData;
+
+  /// No description provided for @skipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skipForNow;
+
+  /// No description provided for @weeklyConsistencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Consistency'**
+  String get weeklyConsistencyTitle;
+
+  /// No description provided for @workoutsCompletedThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'You completed {count} workouts this week! 💪'**
+  String workoutsCompletedThisWeek(int count);
+
+  /// No description provided for @readyToCrushGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to crush some goals this week?'**
+  String get readyToCrushGoals;
+
+  /// No description provided for @workoutsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} workouts'**
+  String workoutsCount(int count);
+
+  /// No description provided for @volumeLiftedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume Lifted (kg)'**
+  String get volumeLiftedTitle;
+
+  /// No description provided for @volumeMovedThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'You moved {volume} kg this week!'**
+  String volumeMovedThisWeek(int volume);
+
+  /// No description provided for @connectCloudBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Cloud Backup'**
+  String get connectCloudBackupTitle;
+
+  /// No description provided for @connectCloudBackupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google to enable automatic backups and sync your workouts across devices via your personal Google Drive.'**
+  String get connectCloudBackupDesc;
+
+  /// No description provided for @connectGoogleDriveBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Google Drive'**
+  String get connectGoogleDriveBtn;
+
+  /// No description provided for @driveConnectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive connection failed. Please try again.'**
+  String get driveConnectionFailed;
+
+  /// No description provided for @welcomeBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back! 🎉'**
+  String get welcomeBackTitle;
+
+  /// No description provided for @restoreSuccessWeightPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'We successfully restored your workout history. Is your weight still accurate?'**
+  String get restoreSuccessWeightPrompt;
+
+  /// No description provided for @updateWeightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Weight Now'**
+  String get updateWeightNow;
+
+  /// No description provided for @looksGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks Good!'**
+  String get looksGood;
 }
 
 class _AppLocalizationsDelegate

@@ -26,49 +26,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiGeneratorHint => 'e.g. Heavy Chest Day';
 
   @override
-  String get aiGeneratorHelperText =>
-      'Gemini will build a custom plan based on this.';
-
-  @override
   String get cancel => 'Cancel';
 
   @override
   String get generate => 'Generate';
 
   @override
-  String get heavyChestDay => 'Heavy Chest Day';
-
-  @override
   String get workoutStarted => 'Workout started. Let\'s crush it!';
 
   @override
-  String get workoutPaused => 'Workout paused.';
-
-  @override
-  String get workoutStopped => 'Workout stopped. Great job today!';
-
-  @override
   String get workoutComplete => 'Workout complete. Fantastic job today!';
-
-  @override
-  String nextUp(Object name, Object reps, Object setNum, Object total) {
-    return 'Next up: $name. Set $setNum of $total. Target is $reps reps.';
-  }
-
-  @override
-  String setCompleteRest(Object seconds) {
-    return 'Set complete. Rest for $seconds seconds.';
-  }
-
-  @override
-  String exerciseCompleteRest(Object seconds) {
-    return 'Exercise complete. Rest for $seconds seconds.';
-  }
-
-  @override
-  String restOver(Object setNum) {
-    return 'Rest is over. Let\'s start set $setNum!';
-  }
 
   @override
   String get finishSet => 'FINISH SET';
@@ -78,9 +45,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restTime => 'Rest Time';
-
-  @override
-  String get getReady => 'Get Ready...';
 
   @override
   String get genderTitle => 'How do you identify?';
@@ -104,9 +68,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startFresh => 'Start Fresh';
-
-  @override
-  String get chooseLanguageTitle => 'Choose Language';
 
   @override
   String get chooseLanguageSub => 'How would you like the app to talk to you?';
@@ -154,9 +115,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weightLabel => 'Weight (kg)';
-
-  @override
-  String get finishSetup => 'Finish Setup';
 
   @override
   String get genderOther => 'Other / Prefer not to say';
@@ -573,19 +531,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiConfigTitle => 'AI Configuration (BYOK)';
 
   @override
-  String get syncing => 'Syncing...';
+  String get aiConfigSubTitle =>
+      'To generate your workout plans with AI, enter your own Gemini API key and select a Gemini model.';
 
   @override
-  String get errorLoading => 'Error loading';
+  String get aiConfigGetKey => 'How to get your Gemini API key:';
 
   @override
   String get geminiAPICreds => 'Gemini  API Credentials';
 
   @override
   String get customGeminiKey => 'Your Gemini API Key';
-
-  @override
-  String get apiKeySaved => 'API Key Saved Successfully!';
 
   @override
   String get apiKeyDisclaimer =>
@@ -651,9 +607,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loggedOut => 'Disconnected from Google Drive';
 
   @override
-  String get signOutDesc => 'Disconnect from Google Drive';
-
-  @override
   String get dangerZone => 'Danger Zone';
 
   @override
@@ -696,7 +649,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreComplete => 'Restore Complete!';
 
   @override
-  String get restoreFailed => 'Restore Failed.';
+  String get restoreFailed => 'Restore failed.';
 
   @override
   String get cloudRestoreTitle => 'Cloud Restore';
@@ -718,9 +671,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signedInAs => 'Drive Connected';
 
   @override
-  String get signInWithGoogle => 'Sign in with Google';
-
-  @override
   String get backupOverwriteTitle => 'Overwrite Cloud Backup?';
 
   @override
@@ -739,4 +689,266 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreDataBtn => 'Restore Data';
+
+  @override
+  String get aiGuardKeyRequired => 'Gemini Key Required';
+
+  @override
+  String get aiGuardKeyRequiredDesc =>
+      'Workout Minds is completely free and runs local-first!\n\nTo build and optimize routines, please provide your personal free Google Gemini API key in the settings.';
+
+  @override
+  String get aiGuardSetUpKey => 'Set Up Key';
+
+  @override
+  String get cannotReadFile => 'Workout Minds cannot read this file.';
+
+  @override
+  String get activeWorkoutStatus => 'Workout Status';
+
+  @override
+  String activeWorkoutExerciseProgress(int currEx, int totalEx) {
+    return 'Exercise $currEx of $totalEx';
+  }
+
+  @override
+  String activeWorkoutWorkingOnSet(int currSet, int totalSets) {
+    return 'Working on Set $currSet of $totalSets';
+  }
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get feedbackTooEasyTitle => 'Too Easy!';
+
+  @override
+  String get feedbackTooHardTitle => 'Too Hard!';
+
+  @override
+  String feedbackCapacityInstructions(String exName) {
+    return 'Tell the AI your actual capacity for $exName so it can adapt your next plan.';
+  }
+
+  @override
+  String feedbackMaxCapacityReps(int actualReps) {
+    return 'My Max Capacity is: $actualReps Reps';
+  }
+
+  @override
+  String feedbackMaxCapacityDuration(int actualDuration) {
+    return 'My Max Capacity is: $actualDuration Seconds';
+  }
+
+  @override
+  String feedbackWeightFelt(num targetWeight) {
+    return 'The weight ($targetWeight kg) felt:';
+  }
+
+  @override
+  String get feedbackTooLight => 'Too Light';
+
+  @override
+  String get feedbackJustRight => 'Just Right';
+
+  @override
+  String get feedbackTooHeavy => 'Too Heavy';
+
+  @override
+  String get feedbackSaved => 'Feedback saved for AI review.';
+
+  @override
+  String get feedbackSaveBtn => 'Save Feedback';
+
+  @override
+  String get restartWorkout => 'Restart Workout';
+
+  @override
+  String get goToPlanAndCheckProgress => 'Go to Plan & Check Progress';
+
+  @override
+  String get goHomeDashboard => 'Go Home / Dashboard';
+
+  @override
+  String targetRepsLabel(String reps) {
+    return 'Target: $reps Reps';
+  }
+
+  @override
+  String timeLeftLabel(int timerValue) {
+    return 'Time Left: $timerValue s';
+  }
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get skipTime => 'Skip Time';
+
+  @override
+  String get tooHard => 'Too Hard';
+
+  @override
+  String get tooEasy => 'Too Easy';
+
+  @override
+  String get skipRest => 'Skip Rest';
+
+  @override
+  String get dashboardRefreshed => 'Dashboard Refreshed';
+
+  @override
+  String get dashboardBuildManuallyTooltip => 'Build Manually';
+
+  @override
+  String get dashboardBuildWorkout => 'Build Workout';
+
+  @override
+  String get dashboardBuildPlan => 'Build Plan';
+
+  @override
+  String get dashboardImportWorkoutTooltip => 'Import Workout';
+
+  @override
+  String get aiBuildingWorkout => 'AI is building your workout...';
+
+  @override
+  String get resumeActiveWorkout => 'Resume Active Workout';
+
+  @override
+  String get searchPlansExercisesHint => 'Search plans & exercises...';
+
+  @override
+  String get myTrainingPlans => 'My Training Plans';
+
+  @override
+  String weeksGoalLabel(int weeks, String goal) {
+    return '$weeks Weeks • $goal';
+  }
+
+  @override
+  String daysCount(int count) {
+    return '$count Days';
+  }
+
+  @override
+  String get connectionInterrupted => 'Connection Interrupted';
+
+  @override
+  String failedToReachAi(String error) {
+    return 'Failed to reach AI servers.\n\n$error';
+  }
+
+  @override
+  String get tryAgain => 'Try Again';
+
+  @override
+  String get oneWorkoutBtn => '1 Workout';
+
+  @override
+  String get fullPlanBtn => 'Full Plan';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get englishSubtitle => 'Standard English';
+
+  @override
+  String get hinglishSubtitle => 'Conversational Indian English';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get styleSubtitle => 'What equipment do you have access to?';
+
+  @override
+  String get aiConfigGetKeyStepsDetail =>
+      'Tap \"Create API Key\", choose or create a project, and generate a new key.';
+
+  @override
+  String get pleaseEnterApiKey => 'Please enter an API Key, or skip this step.';
+
+  @override
+  String get aiConfigGetKeyStep3 =>
+      'Copy the generated API key and paste it below.';
+
+  @override
+  String get openPrefix => 'Open ';
+
+  @override
+  String get andSignIn => ' and sign in.';
+
+  @override
+  String get refreshModels => 'Refresh Models';
+
+  @override
+  String get apiKeySaved => 'API Key Saved Successfully!';
+
+  @override
+  String get welcomeNoBackupFresh => 'No backup found. Let\'s start fresh!';
+
+  @override
+  String get connectingToDrive => 'Connecting to Google Drive...';
+
+  @override
+  String get restoringData => 'Restoring your profile and workouts...';
+
+  @override
+  String get skipForNow => 'Skip for now';
+
+  @override
+  String get weeklyConsistencyTitle => 'Weekly Consistency';
+
+  @override
+  String workoutsCompletedThisWeek(int count) {
+    return 'You completed $count workouts this week! 💪';
+  }
+
+  @override
+  String get readyToCrushGoals => 'Ready to crush some goals this week?';
+
+  @override
+  String workoutsCount(int count) {
+    return '$count workouts';
+  }
+
+  @override
+  String get volumeLiftedTitle => 'Volume Lifted (kg)';
+
+  @override
+  String volumeMovedThisWeek(int volume) {
+    return 'You moved $volume kg this week!';
+  }
+
+  @override
+  String get connectCloudBackupTitle => 'Connect Cloud Backup';
+
+  @override
+  String get connectCloudBackupDesc =>
+      'Sign in with Google to enable automatic backups and sync your workouts across devices via your personal Google Drive.';
+
+  @override
+  String get connectGoogleDriveBtn => 'Connect Google Drive';
+
+  @override
+  String get driveConnectionFailed =>
+      'Drive connection failed. Please try again.';
+
+  @override
+  String get welcomeBackTitle => 'Welcome Back! 🎉';
+
+  @override
+  String get restoreSuccessWeightPrompt =>
+      'We successfully restored your workout history. Is your weight still accurate?';
+
+  @override
+  String get updateWeightNow => 'Update Weight Now';
+
+  @override
+  String get looksGood => 'Looks Good!';
 }
