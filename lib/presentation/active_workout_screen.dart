@@ -126,7 +126,10 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
             children: [
               Text(
                 l10n.activeWorkoutStatus,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 24),
               LinearProgressIndicator(
@@ -242,7 +245,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    isTooEasy ? l10n.feedbackTooEasyTitle : l10n.feedbackTooHardTitle,
+                    isTooEasy
+                        ? l10n.feedbackTooEasyTitle
+                        : l10n.feedbackTooHardTitle,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -754,10 +759,15 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                   ),
                                 ] else if (isExercise) ...[
                                   if (stateType == 'exercise_rep')
-                                    _targetBadge(l10n.targetRepsLabel(reps ?? ''), context)
+                                    _targetBadge(
+                                      l10n.targetRepsLabel(reps ?? ''),
+                                      context,
+                                    )
                                   else
                                     _targetBadge(
-                                      l10n.timeLeftLabel(timerValue),
+                                      timerValue == 0
+                                          ? l10n.activeWorkoutDone
+                                          : l10n.timeLeftLabel(timerValue),
                                       context,
                                     ),
                                   const SizedBox(height: 32),
@@ -855,13 +865,18 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                       color: textColor,
                                     ),
                                   ),
-                                  Text(
-                                    '$timerValue',
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      fontSize: 100,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.orange,
+                                  SizedBox(
+                                    height: 150,
+                                    child: Text(
+                                      timerValue == 0
+                                          ? l10n.activeWorkoutStart
+                                          : '$timerValue',
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontSize: 80,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.orange,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(height: 32),
@@ -1053,10 +1068,15 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                   ),
                                 const SizedBox(height: 24),
                                 if (stateType == 'exercise_rep')
-                                  _targetBadge(l10n.targetRepsLabel(reps ?? ''), context)
+                                  _targetBadge(
+                                    l10n.targetRepsLabel(reps ?? ''),
+                                    context,
+                                  )
                                 else
                                   _targetBadge(
-                                    l10n.timeLeftLabel(timerValue),
+                                    timerValue == 0
+                                        ? l10n.activeWorkoutDone
+                                        : l10n.timeLeftLabel(timerValue),
                                     context,
                                   ),
                                 const SizedBox(height: 32),
@@ -1156,7 +1176,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  '$timerValue',
+                                  timerValue == 0
+                                      ? l10n.activeWorkoutStart
+                                      : '$timerValue',
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     fontSize: 100,
@@ -1251,7 +1273,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   }
 
   Widget _targetBadge(String text, BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
+      height: 100,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primary.withAlpha(200),
@@ -1260,8 +1284,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: const TextStyle(
-          fontSize: 24,
+        style: TextStyle(
+          fontSize: text == l10n.activeWorkoutDone ? 48 : 24,
           color: Colors.white,
           fontWeight: FontWeight.bold,
         ),

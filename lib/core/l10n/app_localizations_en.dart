@@ -712,6 +712,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get activeWorkoutDone => 'Done';
+
+  @override
+  String get activeWorkoutStart => 'Start';
+
+  @override
   String activeWorkoutWorkingOnSet(int currSet, int totalSets) {
     return 'Working on Set $currSet of $totalSets';
   }
@@ -776,7 +782,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String timeLeftLabel(int timerValue) {
-    return 'Time Left: $timerValue s';
+    return 'Time Left\n$timerValue s';
   }
 
   @override

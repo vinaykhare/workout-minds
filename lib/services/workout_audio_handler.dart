@@ -231,6 +231,23 @@ class WorkoutAudioHandler extends BaseAudioHandler {
         return;
       }
       if (_currentTimerSeconds > 0) {
+        if (_currentTimerSeconds <= 4 && _currentTimerSeconds > 1) {
+          flutterTts.stop();
+          flutterTts.speak((_currentTimerSeconds - 1).toString()).ignore();
+        }
+        if (_currentTimerSeconds == 1) {
+          flutterTts.stop();
+          if (_currentScreenState == 'exercise_time') {
+            flutterTts
+                .speak(_currentLanguage == 'hi' ? "Khatam, Done" : "Done")
+                .ignore();
+          } else if (_currentScreenState == 'rest') {
+            flutterTts
+                .speak(_currentLanguage == 'hi' ? "Shuru, Start" : "Start")
+                .ignore();
+          }
+        }
+
         _currentTimerSeconds--;
         _pushStateToUi();
       } else {

@@ -1394,6 +1394,18 @@ abstract class AppLocalizations {
   /// **'Exercise {currEx} of {totalEx}'**
   String activeWorkoutExerciseProgress(int currEx, int totalEx);
 
+  /// No description provided for @activeWorkoutDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get activeWorkoutDone;
+
+  /// No description provided for @activeWorkoutStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get activeWorkoutStart;
+
   /// No description provided for @activeWorkoutWorkingOnSet.
   ///
   /// In en, this message translates to:
@@ -1499,7 +1511,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeLeftLabel.
   ///
   /// In en, this message translates to:
-  /// **'Time Left: {timerValue} s'**
+  /// **'Time Left\n{timerValue} s'**
   String timeLeftLabel(int timerValue);
 
   /// No description provided for @pause.

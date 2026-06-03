@@ -333,6 +333,8 @@
   "cannotReadFile": "Workout Minds is file ko nahi padh sakta.",
   "activeWorkoutStatus": "Workout ka Status",
   "activeWorkoutExerciseProgress": "{currEx} of {totalEx} Exercise",
+  "activeWorkoutDone" : "khatam",
+  "activeWorkoutStart" : "Shuru",
   "@activeWorkoutExerciseProgress": {
     "placeholders": {
       "currEx": {
@@ -405,7 +407,7 @@
       }
     }
   },
-  "timeLeftLabel": "Bacha hua Samay: {timerValue} s",
+  "timeLeftLabel": "Bacha hua Samay\n{timerValue} s",
   "@timeLeftLabel": {
     "placeholders": {
       "timerValue": {

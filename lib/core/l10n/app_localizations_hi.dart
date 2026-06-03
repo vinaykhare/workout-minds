@@ -716,6 +716,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get activeWorkoutDone => 'khatam';
+
+  @override
+  String get activeWorkoutStart => 'Shuru';
+
+  @override
   String activeWorkoutWorkingOnSet(int currSet, int totalSets) {
     return 'Set $currSet of $totalSets par kaam chal raha hai';
   }
@@ -780,7 +786,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String timeLeftLabel(int timerValue) {
-    return 'Bacha hua Samay: $timerValue s';
+    return 'Bacha hua Samay\n$timerValue s';
   }
 
   @override

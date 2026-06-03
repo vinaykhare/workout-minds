@@ -333,6 +333,8 @@
   "cannotReadFile": "Workout Minds cannot read this file.",
   "activeWorkoutStatus": "Workout Status",
   "activeWorkoutExerciseProgress": "Exercise {currEx} of {totalEx}",
+  "activeWorkoutDone" : "Done",
+  "activeWorkoutStart" : "Start",
   "@activeWorkoutExerciseProgress": {
     "placeholders": {
       "currEx": {
@@ -405,7 +407,7 @@
       }
     }
   },
-  "timeLeftLabel": "Time Left: {timerValue} s",
+  "timeLeftLabel": "Time Left\n{timerValue} s",
   "@timeLeftLabel": {
     "placeholders": {
       "timerValue": {
