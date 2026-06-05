@@ -236,24 +236,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                               const Center(child: CircularProgressIndicator()),
                         );
                         bool success = false;
-                        try {
-                          success = await ref
-                              .read(driveSyncProvider)
-                              .signIn();
-                        } catch (e) {
-                          debugPrint('Sign in error: $e');
-                        } finally {
-                          if (context.mounted) {
-                            Navigator.pop(context);
-                          }
-                        }
+
+                        success = await ref.read(driveSyncProvider).signIn();
+
                         if (context.mounted) {
+                          Navigator.pop(context);
                           if (!success) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(
-                                  l10n.driveConnectionFailed,
-                                ),
+                                content: Text(l10n.driveConnectionFailed),
                                 backgroundColor: Colors.redAccent,
                               ),
                             );
@@ -278,7 +269,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       onPressed: () => setState(() => _hasSkippedSignIn = true),
                       child: Text(
                         l10n.skipForNow,
-                        style: const TextStyle(color: Colors.grey, fontSize: 16),
+                        style: const TextStyle(
+                          color: Colors.grey,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),

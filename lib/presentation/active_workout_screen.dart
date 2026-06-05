@@ -594,6 +594,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                     padding: const EdgeInsets.all(24.0),
                     height: constraints.maxHeight,
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         // LEFT COLUMN: Visuals
@@ -737,11 +738,11 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 48),
+                        SizedBox(width: constraints.maxWidth * 0.05),
 
                         // RIGHT COLUMN: Controls
                         Expanded(
-                          flex: 1,
+                          flex: 2,
                           // FIX: Added scroll view so Landscape controls never overflow on small heights
                           child: SingleChildScrollView(
                             child: Column(
@@ -762,6 +763,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                     _targetBadge(
                                       l10n.targetRepsLabel(reps ?? ''),
                                       context,
+                                      constraints.maxHeight * 0.25,
                                     )
                                   else
                                     _targetBadge(
@@ -769,6 +771,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                           ? l10n.activeWorkoutDone
                                           : l10n.timeLeftLabel(timerValue),
                                       context,
+                                      constraints.maxHeight * 0.25,
                                     ),
                                   const SizedBox(height: 32),
                                   if (stateType == 'exercise_time')
@@ -866,7 +869,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                     ),
                                   ),
                                   SizedBox(
-                                    height: 150,
+                                    height: constraints.maxHeight * 0.25,
                                     child: Text(
                                       timerValue == 0
                                           ? l10n.activeWorkoutStart
@@ -1071,6 +1074,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                   _targetBadge(
                                     l10n.targetRepsLabel(reps ?? ''),
                                     context,
+                                    constraints.maxHeight * 0.25,
                                   )
                                 else
                                   _targetBadge(
@@ -1078,6 +1082,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                                         ? l10n.activeWorkoutDone
                                         : l10n.timeLeftLabel(timerValue),
                                     context,
+                                    constraints.maxHeight * 0.12,
                                   ),
                                 const SizedBox(height: 32),
                                 if (stateType == 'exercise_time')
@@ -1272,10 +1277,14 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     );
   }
 
-  Widget _targetBadge(String text, BuildContext context) {
+  Widget _targetBadge(
+    String text,
+    BuildContext context,
+    double containerHeight,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     return Container(
-      height: 100,
+      height: containerHeight,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primary.withAlpha(200),
