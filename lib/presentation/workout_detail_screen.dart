@@ -12,6 +12,7 @@ import 'package:workout_minds/presentation/workout_builder/workout_builder_scree
 import 'package:workout_minds/repositories/workout_builder/workout_builder_provider.dart';
 import 'active_workout_screen.dart';
 import 'package:workout_minds/core/utils/ai_guard.dart';
+import 'package:workout_minds/services/cast_service.dart';
 
 class WorkoutDetailScreen extends ConsumerStatefulWidget {
   final Workout workout;
@@ -363,6 +364,118 @@ class _WorkoutDetailScreenState extends ConsumerState<WorkoutDetailScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const ActiveWorkoutScreen()),
+    );
+  }
+
+  void _showCastDialog(BuildContext context, List<drift.TypedResult> rows, AppLocalizations l10n) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return Consumer(
+          builder: (context, ref, _) {
+            final castState = ref.watch(castProvider);
+            final notifier = ref.read(castProvider.notifier);
+
+            return Container(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        l10n.castScanningTitle,
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                      if (castState.isScanning)
+                        const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.cyan),
+                        )
+                      else
+                        IconButton(
+                          icon: const Icon(Icons.refresh),
+                          onPressed: () => notifier.scanForDevices(),
+                        ),
+                    ],
+                  ),
+                  const Divider(height: 24),
+                  if (castState.isScanning) ...[
+                    const SizedBox(height: 24),
+                    Center(child: Text(l10n.castSearching)),
+                    const SizedBox(height: 24),
+                  ] else if (castState.isConnected) ...[
+                    ListTile(
+                      leading: const Icon(Icons.cast_connected, color: Colors.green),
+                      title: Text(l10n.castConnectedTo(castState.connectedDevice ?? "")),
+                      trailing: TextButton(
+                        onPressed: () {
+                          notifier.disconnect();
+                          Navigator.pop(context);
+                        },
+                        child: Text(l10n.castDisconnect, style: const TextStyle(color: Colors.red)),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: () async {
+                        Navigator.pop(context);
+                        await _startWorkout(rows, l10n);
+                      },
+                      child: Text(l10n.detailStart),
+                    ),
+                  ] else if (castState.discoveredDevices.isEmpty) ...[
+                    const SizedBox(height: 12),
+                    const Center(child: Text("No screens found. Tap refresh to scan.")),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: () => notifier.scanForDevices(),
+                      child: const Text("Scan for Devices"),
+                    ),
+                  ] else ...[
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 200),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: castState.discoveredDevices.length,
+                        itemBuilder: (context, index) {
+                          final device = castState.discoveredDevices[index];
+                          return ListTile(
+                            leading: const Icon(Icons.tv),
+                            title: Text(device),
+                            onTap: () {
+                              notifier.connectToDevice(device);
+                              Navigator.pop(context);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(l10n.castConnecting(device)),
+                                  duration: const Duration(seconds: 1),
+                                ),
+                              );
+                              // Auto start after connection
+                              Future.delayed(const Duration(milliseconds: 1200), () {
+                                if (mounted) {
+                                  _startWorkout(rows, l10n);
+                                }
+                              });
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 
@@ -879,22 +992,50 @@ class _WorkoutDetailScreenState extends ConsumerState<WorkoutDetailScreen> {
                               );
                             }
 
-                            return FilledButton.icon(
-                              onPressed: () => _startWorkout(rows, l10n),
-                              icon: const Icon(Icons.play_arrow),
-                              label: Text(
-                                l10n.detailStart,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
+                            final castState = ref.watch(castProvider);
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                FilledButton.icon(
+                                  onPressed: () => _startWorkout(rows, l10n),
+                                  icon: const Icon(Icons.play_arrow),
+                                  label: Text(
+                                    l10n.detailStart,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    padding: const EdgeInsets.all(20),
+                                    backgroundColor: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
                                 ),
-                              ),
-                              style: FilledButton.styleFrom(
-                                padding: const EdgeInsets.all(20),
-                                backgroundColor: Theme.of(
-                                  context,
-                                ).colorScheme.primary,
-                              ),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                  onPressed: () {
+                                    if (castState.isConnected) {
+                                      _startWorkout(rows, l10n);
+                                    } else {
+                                      _showCastDialog(context, rows, l10n);
+                                    }
+                                  },
+                                  icon: Icon(castState.isConnected ? Icons.cast_connected : Icons.cast),
+                                  label: Text(
+                                    castState.isConnected
+                                        ? l10n.castCastingTo(castState.connectedDevice ?? "TV")
+                                        : l10n.castPlayOnTv,
+                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                  ),
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.all(20),
+                                    foregroundColor: castState.isConnected ? Colors.green : null,
+                                    side: castState.isConnected ? const BorderSide(color: Colors.green) : null,
+                                  ),
+                                ),
+                              ],
                             );
                           },
                         ),
@@ -988,22 +1129,50 @@ class _WorkoutDetailScreenState extends ConsumerState<WorkoutDetailScreen> {
                             );
                           }
 
-                          return FilledButton.icon(
-                            onPressed: () => _startWorkout(rows, l10n),
-                            icon: const Icon(Icons.play_arrow),
-                            label: Text(
-                              l10n.detailStart,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                          final castState = ref.watch(castProvider);
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              FilledButton.icon(
+                                onPressed: () => _startWorkout(rows, l10n),
+                                icon: const Icon(Icons.play_arrow),
+                                label: Text(
+                                  l10n.detailStart,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                style: FilledButton.styleFrom(
+                                  padding: const EdgeInsets.all(16),
+                                  backgroundColor: Theme.of(
+                                    context,
+                                  ).colorScheme.primary,
+                                ),
                               ),
-                            ),
-                            style: FilledButton.styleFrom(
-                              padding: const EdgeInsets.all(16),
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.primary,
-                            ),
+                              const SizedBox(height: 8),
+                              OutlinedButton.icon(
+                                onPressed: () {
+                                  if (castState.isConnected) {
+                                    _startWorkout(rows, l10n);
+                                  } else {
+                                    _showCastDialog(context, rows, l10n);
+                                  }
+                                },
+                                icon: Icon(castState.isConnected ? Icons.cast_connected : Icons.cast),
+                                label: Text(
+                                  castState.isConnected
+                                      ? l10n.castCastingTo(castState.connectedDevice ?? "TV")
+                                      : l10n.castPlayOnTv,
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.all(16),
+                                  foregroundColor: castState.isConnected ? Colors.green : null,
+                                  side: castState.isConnected ? const BorderSide(color: Colors.green) : null,
+                                ),
+                              ),
+                            ],
                           );
                         },
                       ),

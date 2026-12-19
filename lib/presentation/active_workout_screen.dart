@@ -7,6 +7,8 @@ import 'package:workout_minds/repositories/providers.dart';
 import 'dart:convert';
 import 'package:workout_minds/services/workout_audio_handler.dart';
 import 'package:workout_minds/core/l10n/app_localizations.dart';
+import 'package:workout_minds/services/cast_service.dart';
+import 'package:workout_minds/presentation/tv_receiver_screen.dart';
 
 bool isActiveWorkoutScreenOpen = false;
 
@@ -158,6 +160,411 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
           ),
         );
       },
+    );
+  }
+
+  void _showCastDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return Consumer(
+          builder: (context, ref, _) {
+            final castState = ref.watch(castProvider);
+            final notifier = ref.read(castProvider.notifier);
+            final l10n = AppLocalizations.of(context)!;
+
+            return Container(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        l10n.castScanningTitle,
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                      if (castState.isScanning)
+                        const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.cyan),
+                        )
+                      else
+                        IconButton(
+                          icon: const Icon(Icons.refresh),
+                          onPressed: () => notifier.scanForDevices(),
+                        ),
+                    ],
+                  ),
+                  const Divider(height: 24),
+                  if (castState.isScanning) ...[
+                    const SizedBox(height: 24),
+                    Center(child: Text(l10n.castSearching)),
+                    const SizedBox(height: 24),
+                  ] else if (castState.isConnected) ...[
+                    ListTile(
+                      leading: const Icon(Icons.cast_connected, color: Colors.green),
+                      title: Text(l10n.castConnectedTo(castState.connectedDevice ?? "")),
+                      trailing: TextButton(
+                        onPressed: () {
+                          notifier.disconnect();
+                          Navigator.pop(context);
+                        },
+                        child: Text(l10n.castDisconnect, style: const TextStyle(color: Colors.red)),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      icon: const Icon(Icons.tv),
+                      label: Text(l10n.castTvSimulator),
+                      onPressed: () {
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const TVReceiverScreen()),
+                        );
+                      },
+                    ),
+                  ] else if (castState.discoveredDevices.isEmpty) ...[
+                    const SizedBox(height: 12),
+                    const Center(child: Text("No screens found. Tap refresh to scan.")),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: () => notifier.scanForDevices(),
+                      child: const Text("Scan for Devices"),
+                    ),
+                  ] else ...[
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 200),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: castState.discoveredDevices.length,
+                        itemBuilder: (context, index) {
+                          final device = castState.discoveredDevices[index];
+                          return ListTile(
+                            leading: const Icon(Icons.tv),
+                            title: Text(device),
+                            onTap: () {
+                              notifier.connectToDevice(device);
+                              Navigator.pop(context);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(l10n.castConnecting(device)),
+                                  duration: const Duration(seconds: 1),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildRemoteControlView(
+    BuildContext context,
+    WorkoutAudioHandler handler,
+    CastState castState,
+    String stateType,
+    String exName,
+    int timerValue,
+    String? reps,
+    String? equipment,
+    num? targetWeight,
+    bool isPlanWorkout,
+    Map<String, dynamic> extras,
+    Color textColor,
+    Color textMutedColor,
+    Color bgColor,
+    AppLocalizations l10n,
+  ) {
+    final isExercise = stateType == 'exercise_rep' || stateType == 'exercise_time';
+    final isRest = stateType == 'rest';
+    final isTimeBased = stateType == 'exercise_time';
+
+    final currentSet = extras['currentSet'] as int? ?? 1;
+    final totalSets = extras['totalSets'] as int? ?? 1;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF0C1020),
+      appBar: AppBar(
+        title: Text(extras['album'] as String? ?? 'Active Workout', style: const TextStyle(color: Colors.white)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.cast_connected, color: Colors.greenAccent),
+            onPressed: () => _showCastDialog(context),
+          ),
+          IconButton(
+            icon: const Icon(Icons.pie_chart, color: Colors.white),
+            onPressed: () => _showStatusModal(extras),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // 1. Casting status banner
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.greenAccent.withAlpha(20),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.greenAccent.withAlpha(80)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.cast_connected, color: Colors.greenAccent, size: 24),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      l10n.castCastingTo(castState.connectedDevice ?? "TV"),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const TVReceiverScreen()),
+                      );
+                    },
+                    icon: const Icon(Icons.tv, size: 16, color: Colors.cyanAccent),
+                    label: Text(
+                      l10n.castTvSimulator,
+                      style: const TextStyle(color: Colors.cyanAccent, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // 2. Main Remote Display Area
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      isRest ? l10n.restTime.toUpperCase() : l10n.activeWorkoutStatus.toUpperCase(),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.cyanAccent,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      isRest ? "RESTING" : exName,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    if (!isRest) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        "Set $currentSet of $totalSets",
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 32),
+
+                    // Big visual timer or reps target
+                    Center(
+                      child: isRest
+                          ? _buildRemoteTimer(timerValue, Colors.orangeAccent)
+                          : (isTimeBased
+                              ? _buildRemoteTimer(timerValue, Colors.cyanAccent)
+                              : _buildRemoteReps(reps ?? "10")),
+                    ),
+                    const SizedBox(height: 48),
+
+                    // Controls
+                    if (isRest || stateType == 'exercise_time')
+                      StreamBuilder<PlaybackState>(
+                        stream: handler.playbackState,
+                        builder: (context, pbSnapshot) {
+                          final isPlaying = pbSnapshot.data?.playing ?? true;
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              GestureDetector(
+                                onTap: () => isPlaying ? handler.pause() : handler.play(),
+                                child: Container(
+                                  width: 80,
+                                  height: 80,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.white.withAlpha(80),
+                                        blurRadius: 16,
+                                        spreadRadius: 2,
+                                      ),
+                                    ],
+                                  ),
+                                  child: Icon(
+                                    isPlaying ? Icons.pause : Icons.play_arrow,
+                                    size: 40,
+                                    color: const Color(0xFF0C1020),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 32),
+                              GestureDetector(
+                                onTap: _isButtonLocked ? null : () => _handleAdvance(handler),
+                                child: Container(
+                                  width: 60,
+                                  height: 60,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withAlpha(20),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(color: Colors.white.withAlpha(40)),
+                                  ),
+                                  child: const Icon(
+                                    Icons.skip_next,
+                                    size: 28,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      )
+                    else
+                      _flexButton(
+                        icon: Icons.check_circle,
+                        label: l10n.finishSet,
+                        onPressed: _isButtonLocked ? null : () => _handleAdvance(handler),
+                        color: Colors.greenAccent.shade700,
+                      ),
+
+                    const SizedBox(height: 24),
+
+                    if (isExercise) ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _flexButton(
+                              icon: Icons.thumb_down_alt_outlined,
+                              label: l10n.tooHard,
+                              color: Colors.redAccent,
+                              isOutlined: true,
+                              onPressed: () => _showFeedbackModal(exName, false, extras),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: _flexButton(
+                              icon: Icons.thumb_up_alt_outlined,
+                              label: l10n.tooEasy,
+                              color: Colors.greenAccent,
+                              isOutlined: true,
+                              onPressed: () => _showFeedbackModal(exName, true, extras),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+
+                    TextButton.icon(
+                      icon: const Icon(Icons.stop_circle, color: Colors.redAccent),
+                      label: Text(
+                        l10n.endWorkout,
+                        style: const TextStyle(color: Colors.redAccent, fontSize: 16),
+                      ),
+                      onPressed: () async => await handler.stop(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRemoteTimer(int value, Color color) {
+    return Container(
+      width: 140,
+      height: 140,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: color.withAlpha(100), width: 4),
+        color: color.withAlpha(10),
+      ),
+      child: Center(
+        child: Text(
+          "$value",
+          style: TextStyle(
+            color: color,
+            fontSize: 48,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRemoteReps(String reps) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+      decoration: BoxDecoration(
+        color: Colors.greenAccent.withAlpha(20),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.greenAccent.withAlpha(60)),
+      ),
+      child: Column(
+        children: [
+          Text(
+            reps,
+            style: const TextStyle(
+              color: Colors.greenAccent,
+              fontSize: 48,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const Text(
+            "TARGET REPS",
+            style: TextStyle(color: Colors.white54, fontSize: 12, fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
     );
   }
 
@@ -467,6 +874,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   @override
   Widget build(BuildContext context) {
     final handler = ref.read(audioHandlerProvider);
+    final castState = ref.watch(castProvider);
     final isPlanWorkout = handler.currentPlanId != null;
     final l10n = AppLocalizations.of(context)!;
 
@@ -489,6 +897,13 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
         elevation: 0,
         iconTheme: IconThemeData(color: textColor),
         actions: [
+          IconButton(
+            icon: Icon(
+              castState.isConnected ? Icons.cast_connected : Icons.cast,
+              color: castState.isConnected ? Colors.greenAccent : textColor,
+            ),
+            onPressed: () => _showCastDialog(context),
+          ),
           IconButton(
             icon: Icon(Icons.pie_chart, color: textColor),
             onPressed: () async {
@@ -513,6 +928,27 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
           final timerValue = extras['timerValue'] as int? ?? 0;
           final reps = extras['reps'] as String?;
           final imageUrl = extras['imageUrl'] as String?;
+
+          // If connected to cast device, show the remote control layout instead of main layout
+          if (castState.isConnected && stateType != 'outro') {
+            return _buildRemoteControlView(
+              context,
+              handler,
+              castState,
+              stateType,
+              exName,
+              timerValue,
+              reps,
+              extras['equipment'] as String?,
+              extras['targetWeight'] as num?,
+              isPlanWorkout,
+              extras,
+              textColor,
+              textMutedColor,
+              bgColor,
+              l10n,
+            );
+          }
           final localImagePath = extras['localImagePath'] as String?;
           final equipment = extras['equipment'] as String?;
           final targetWeight = extras['targetWeight'] as num?;

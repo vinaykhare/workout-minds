@@ -512,5 +512,35 @@
   "welcomeBackTitle": "Wapas Swagat Hai! 🎉",
   "restoreSuccessWeightPrompt": "Aapki history mil gayi. Kya aapka wazan abhi bhi yahi hai?",
   "updateWeightNow": "Weight Update Karein",
-  "looksGood": "Sahi Hai!"
+  "looksGood": "Sahi Hai!",
+  "castPlayOnTv": "TV par Chalaayein",
+  "castCastingTo": "{device} par cast ho raha hai",
+  "@castCastingTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castSelectDevice": "Cast Device chunein",
+  "castSearching": "Aas-paas ke smart TV dhoond rahe hain...",
+  "castDisconnect": "Cast band karein",
+  "castTvSimulator": "TV Screen Simulator Kholein",
+  "castScanningTitle": "Smart TV dhoondein",
+  "castConnecting": "{device} se connect ho raha hai...",
+  "@castConnecting": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castConnectedTo": "{device} se connected hai",
+  "@castConnectedTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  }
 }

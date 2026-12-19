@@ -512,5 +512,35 @@
   "welcomeBackTitle": "Welcome Back! 🎉",
   "restoreSuccessWeightPrompt": "We successfully restored your workout history. Is your weight still accurate?",
   "updateWeightNow": "Update Weight Now",
-  "looksGood": "Looks Good!"
+  "looksGood": "Looks Good!",
+  "castPlayOnTv": "Play on TV",
+  "castCastingTo": "Casting to {device}",
+  "@castCastingTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castSelectDevice": "Select Cast Device",
+  "castSearching": "Searching for local TVs...",
+  "castDisconnect": "Disconnect Cast",
+  "castTvSimulator": "Open TV Screen",
+  "castScanningTitle": "Scan for smart TVs",
+  "castConnecting": "Connecting to {device}...",
+  "@castConnecting": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castConnectedTo": "Connected to {device}",
+  "@castConnectedTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  }
 }

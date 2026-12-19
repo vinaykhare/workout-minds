@@ -749,7 +749,8 @@ class _WorkoutBuilderScreenState extends ConsumerState<WorkoutBuilderScreen> {
                             : ReorderableListView.builder(
                                 padding: const EdgeInsets.only(bottom: 100),
                                 itemCount: draftExercises.length,
-                                onReorder: (oldIndex, newIndex) {
+
+                                onReorderItem: (oldIndex, newIndex) {
                                   notifier.reorder(oldIndex, newIndex);
                                   if (_selectedDetailIndex == oldIndex) {
                                     _selectedDetailIndex = newIndex > oldIndex

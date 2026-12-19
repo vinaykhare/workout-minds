@@ -965,4 +965,37 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get looksGood => 'Sahi Hai!';
+
+  @override
+  String get castPlayOnTv => 'TV par Chalaayein';
+
+  @override
+  String castCastingTo(String device) {
+    return '$device par cast ho raha hai';
+  }
+
+  @override
+  String get castSelectDevice => 'Cast Device chunein';
+
+  @override
+  String get castSearching => 'Aas-paas ke smart TV dhoond rahe hain...';
+
+  @override
+  String get castDisconnect => 'Cast band karein';
+
+  @override
+  String get castTvSimulator => 'TV Screen Simulator Kholein';
+
+  @override
+  String get castScanningTitle => 'Smart TV dhoondein';
+
+  @override
+  String castConnecting(String device) {
+    return '$device se connect ho raha hai...';
+  }
+
+  @override
+  String castConnectedTo(String device) {
+    return '$device se connected hai';
+  }
 }

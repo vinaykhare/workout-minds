@@ -1,30 +1,66 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:workout_minds/main.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:workout_minds/services/cast_service.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const WorkoutMindsApp());
+  group('CastService Tests', () {
+    test('initial state is disconnected', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      final state = container.read(castProvider);
+      expect(state.isConnected, isFalse);
+      expect(state.isScanning, isFalse);
+      expect(state.discoveredDevices, isEmpty);
+      expect(state.connectedDevice, isNull);
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('scanning triggers scanning state', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      final notifier = container.read(castProvider.notifier);
+      
+      notifier.scanForDevices();
+      
+      final state = container.read(castProvider);
+      expect(state.isScanning, isTrue);
+      expect(state.discoveredDevices, isEmpty);
+    });
+
+    test('connectToDevice connects to the device', () async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      final notifier = container.read(castProvider.notifier);
+      
+      notifier.connectToDevice('Living Room TV');
+      
+      // Wait for the simulated connection delay (1 second)
+      await Future.delayed(const Duration(milliseconds: 1100));
+      
+      final state = container.read(castProvider);
+      expect(state.isConnected, isTrue);
+      expect(state.connectedDevice, 'Living Room TV');
+    });
+
+    test('disconnect clears cast state', () async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      final notifier = container.read(castProvider.notifier);
+      
+      notifier.connectToDevice('Living Room TV');
+      await Future.delayed(const Duration(milliseconds: 1100));
+      
+      expect(container.read(castProvider).isConnected, isTrue);
+      
+      notifier.disconnect();
+      
+      final state = container.read(castProvider);
+      expect(state.isConnected, isFalse);
+      expect(state.connectedDevice, isNull);
+      expect(state.discoveredDevices, isEmpty);
+    });
   });
 }

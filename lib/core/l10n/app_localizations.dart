@@ -1825,6 +1825,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Looks Good!'**
   String get looksGood;
+
+  /// No description provided for @castPlayOnTv.
+  ///
+  /// In en, this message translates to:
+  /// **'Play on TV'**
+  String get castPlayOnTv;
+
+  /// No description provided for @castCastingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting to {device}'**
+  String castCastingTo(String device);
+
+  /// No description provided for @castSelectDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Cast Device'**
+  String get castSelectDevice;
+
+  /// No description provided for @castSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for local TVs...'**
+  String get castSearching;
+
+  /// No description provided for @castDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect Cast'**
+  String get castDisconnect;
+
+  /// No description provided for @castTvSimulator.
+  ///
+  /// In en, this message translates to:
+  /// **'Open TV Screen'**
+  String get castTvSimulator;
+
+  /// No description provided for @castScanningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan for smart TVs'**
+  String get castScanningTitle;
+
+  /// No description provided for @castConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to {device}...'**
+  String castConnecting(String device);
+
+  /// No description provided for @castConnectedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {device}'**
+  String castConnectedTo(String device);
 }
 
 class _AppLocalizationsDelegate

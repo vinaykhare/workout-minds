@@ -957,4 +957,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get looksGood => 'Looks Good!';
+
+  @override
+  String get castPlayOnTv => 'Play on TV';
+
+  @override
+  String castCastingTo(String device) {
+    return 'Casting to $device';
+  }
+
+  @override
+  String get castSelectDevice => 'Select Cast Device';
+
+  @override
+  String get castSearching => 'Searching for local TVs...';
+
+  @override
+  String get castDisconnect => 'Disconnect Cast';
+
+  @override
+  String get castTvSimulator => 'Open TV Screen';
+
+  @override
+  String get castScanningTitle => 'Scan for smart TVs';
+
+  @override
+  String castConnecting(String device) {
+    return 'Connecting to $device...';
+  }
+
+  @override
+  String castConnectedTo(String device) {
+    return 'Connected to $device';
+  }
 }
