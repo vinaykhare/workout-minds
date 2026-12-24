@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,72 +16,142 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: "3.41.9"
           channel: stable
           cache: true
-      - run: flutter pub get
-      - name: Decode Android keystore and key.properties
-        shell: bash
-        run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
-          cat <<EOF > android/key.properties
-          storePassword=${{ secrets.ANDROID_STORE_PASSWORD }}
-          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
-          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
-          storeFile=upload-keystore.jks
-          EOF
-      - run: flutter build apk --release
-      - run: flutter build appbundle --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: android-artifacts
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
 
-  windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter build windows --release
-      - name: Zip Windows release folder
-        shell: pwsh
-        run: Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "workout_minds-windows.zip" -Force
-      - uses: actions/upload-artifact@v4
-        with:
-          name: windows-artifact
-          path: workout_minds-windows.zip
-
-  release:
-    needs: [android, windows]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Read pubspec version
+      - name: Read app version
         id: ver
         shell: bash
         run: |
           RAW=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          CLEAN="${RAW%%+*}"
           echo "raw=$RAW" >> "$GITHUB_OUTPUT"
+          echo "clean=$CLEAN" >> "$GITHUB_OUTPUT"
+
+      - name: Create .env asset
+        shell: bash
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL_NAME: ${{ secrets.MODEL_NAME }}
+          WEB_CLIENT_ID: ${{ secrets.WEB_CLIENT_ID }}
+        run: |
+          if [ -n "$ENV_FILE" ]; then
+            printf '%s\n' "$ENV_FILE" > .env
+          else
+            {
+              echo "GEMINI_API_KEY=${GEMINI_API_KEY}"
+              echo "MODEL_NAME=${MODEL_NAME:-gemini-2.5-flash-lite}"
+              echo "WEB_CLIENT_ID=${WEB_CLIENT_ID}"
+            } > .env
+          fi
+
+      - run: flutter pub get
+
+      - name: Validate and configure Android signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          MISSING=()
+          [ -z "$ANDROID_KEYSTORE_BASE64" ] && MISSING+=("ANDROID_KEYSTORE_BASE64")
+          [ -z "$ANDROID_STORE_PASSWORD" ] && MISSING+=("ANDROID_STORE_PASSWORD")
+          [ -z "$ANDROID_KEY_PASSWORD" ] && MISSING+=("ANDROID_KEY_PASSWORD")
+          [ -z "$ANDROID_KEY_ALIAS" ] && MISSING+=("ANDROID_KEY_ALIAS")
+          if [ ${#MISSING[@]} -ne 0 ]; then
+            echo "::error::Missing required repository signing secrets: ${MISSING[*]}"
+            echo "Configure them under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storePassword=${ANDROID_STORE_PASSWORD}"
+            echo "keyPassword=${ANDROID_KEY_PASSWORD}"
+            echo "keyAlias=${ANDROID_KEY_ALIAS}"
+            echo "storeFile=upload-keystore.jks"
+          } > android/key.properties
+
+      - run: flutter build apk --release
+      - run: flutter build appbundle --release
+
+      - name: Package versioned release artifacts
+        shell: bash
+        env:
+          VERSION: ${{ steps.ver.outputs.clean }}
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/workout-minds-v${VERSION}.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "dist/workout-minds-v${VERSION}.aab"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-artifacts
+          path: |
+            dist/workout-minds-*.apk
+            dist/workout-minds-*.aab
+
+      - name: Clean up signing files
+        if: always()
+        shell: bash
+        run: rm -f android/app/upload-keystore.jks android/key.properties .env
+
+  release:
+    needs: [android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Determine release tag
+        id: ver
+        shell: bash
+        run: |
+          RAW=$(grep -E '^version:' pubspec.yaml | awk '{print $2}')
+          CLEAN="${RAW%%+*}"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            TAG="v${CLEAN}"
+          fi
+          echo "raw=$RAW" >> "$GITHUB_OUTPUT"
+          echo "clean=$CLEAN" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
-      - uses: softprops/action-gh-release@v2
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.ver.outputs.raw }}.${{ github.run_number }}
-          name: Release ${{ steps.ver.outputs.raw }} (run ${{ github.run_number }})
-          prerelease: true
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Workout Minds ${{ steps.ver.outputs.tag }}
+          prerelease: false
+          make_latest: "true"
+          generate_release_notes: true
+          body: |
+            Android release builds for **Workout Minds** (`${{ steps.ver.outputs.raw }}`).
+
+            ### Downloads
+            - **`workout-minds-v${{ steps.ver.outputs.clean }}.apk`** — Download and open on an Android device to sideload directly.
+            - **`workout-minds-v${{ steps.ver.outputs.clean }}.aab`** — Android App Bundle (for Google Play or `bundletool` installs).
+
+            ### Sideloading on Android
+            1. Download `workout-minds-v${{ steps.ver.outputs.clean }}.apk` on your Android device.
+            2. Open the downloaded file and allow **Install unknown apps** for your browser or file manager if prompted.
+            3. Tap **Install**.
           files: |
-            artifacts/android-artifacts/app-release.apk
-            artifacts/android-artifacts/app-release.aab
-            artifacts/windows-artifact/workout_minds-windows.zip
+            artifacts/android-artifacts/workout-minds-*.apk
+            artifacts/android-artifacts/workout-minds-*.aab
